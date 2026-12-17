@@ -1,0 +1,53 @@
+{
+  "workflow": "create_contact_and_add_to_list",
+  "email": "eduardo@example.com",
+  "list_name": "Newsletter",
+  "steps": [
+    {
+      "operation": "getAttributes",
+      "http_status": 200
+    },
+    {
+      "operation": "getLists",
+      "http_status": 200
+    },
+    {
+      "operation": "getFolders",
+      "http_status": 200
+    },
+    {
+      "operation": "createList",
+      "http_status": 201
+    },
+    {
+      "operation": "getLists",
+      "http_status": 200
+    },
+    {
+      "operation": "createContact",
+      "http_status": 201
+    },
+    {
+      "operation": "addContactToList",
+      "http_status": 201
+    },
+    {
+      "operation": "getContactInfo",
+      "http_status": 200
+    }
+  ],
+  "first_name_field": "NOME",
+  "created_test_list": true,
+  "list_id": 6,
+  "contact_id": 5,
+  "add_result": {
+    "shape": "contacts",
+    "reported_success": true,
+    "reported_failure": false
+  },
+  "verification": {
+    "membership_confirmed": true,
+    "first_name_confirmed": true
+  },
+  "status": "verified"
+}

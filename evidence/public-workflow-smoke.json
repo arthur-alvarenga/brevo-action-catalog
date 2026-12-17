@@ -1,0 +1,48 @@
+{
+  "workflow": "create_contact_and_add_to_list",
+  "email": "eduardo-c191662eb2c1@example.com",
+  "list_name": "Newsletter Smoke c191662eb2c1",
+  "steps": [
+    {
+      "operation": "getAttributes",
+      "http_status": 200
+    },
+    {
+      "operation": "getFolders",
+      "http_status": 200
+    },
+    {
+      "operation": "createList",
+      "http_status": 201
+    },
+    {
+      "operation": "getLists",
+      "http_status": 200
+    },
+    {
+      "operation": "createContact",
+      "http_status": 201
+    },
+    {
+      "operation": "addContactToList",
+      "http_status": 201
+    },
+    {
+      "operation": "getContactInfo",
+      "http_status": 200
+    }
+  ],
+  "first_name_field": "NOME",
+  "list_id": 5,
+  "contact_id": 4,
+  "add_result": {
+    "shape": "contacts",
+    "reported_success": true,
+    "reported_failure": false
+  },
+  "verification": {
+    "membership_confirmed": true,
+    "first_name_confirmed": true
+  },
+  "status": "verified"
+}

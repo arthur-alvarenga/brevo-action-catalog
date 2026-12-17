@@ -1,0 +1,57 @@
+{
+  "action": "create_signup_form",
+  "source": "feasibility_probe_signed_in_browser_session",
+  "transport": "playwright_browser_context_http_client",
+  "ui_automation": false,
+  "note": "The reviewer signed in and opened Forms. The probe sent HTTP requests through the browser context; it never clicked or typed in the Brevo UI.",
+  "attempts": [
+    {
+      "mode": "session_cookies",
+      "read_status": 200
+    }
+  ],
+  "header_names_sent": [
+    "Accept",
+    "Origin",
+    "Referer"
+  ],
+  "app_request_header_names": [
+    "accept",
+    "accept-encoding",
+    "accept-language",
+    "cookie",
+    "origin",
+    "priority",
+    "referer",
+    "sec-ch-ua",
+    "sec-ch-ua-mobile",
+    "sec-ch-ua-platform",
+    "sec-fetch-dest",
+    "sec-fetch-mode",
+    "sec-fetch-site",
+    "user-agent"
+  ],
+  "write": {
+    "method": "POST",
+    "path": "/forms-api/forms",
+    "http_status": 201,
+    "request": {
+      "name": "monarch-replay-374aaf7e",
+      "type": "subscription",
+      "enableGDPR": false
+    }
+  },
+  "form": {
+    "id": "6b2317e2487e09e81ce9f158",
+    "name": "monarch-replay-374aaf7e"
+  },
+  "verification": {
+    "method": "GET",
+    "path": "/forms-api/forms",
+    "matched_ids": [
+      "6b2317e2487e09e81ce9f158"
+    ]
+  },
+  "status": "verified",
+  "observed_limit": "Brevo lists the form as a Standard form. The wizard steps after creation (list, design, confirmation, activation) were not replayed."
+}

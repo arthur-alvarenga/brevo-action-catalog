@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brevo Action Catalog</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
+  <script src="{{ url_for('static', path='app.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#connect"><span class="mark" aria-hidden="true">B</span> Brevo Actions</a>
+    <nav aria-label="Workspace">
+      <a href="#connect" data-nav="connect">Connect</a>
+      <a href="#catalog" data-nav="catalog">Catalog</a>
+      <a href="#chat" data-nav="chat">Chat</a>
+    </nav>
+    <div class="rail-status"><span class="indicator" id="ready-dot"></span><span id="connection-summary">Local workspace</span></div>
+  </aside>
+  <main>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="connect" class="view">
+      <header><h1>Connect your account</h1><p>Identify the product to see its authentication methods, then connect the ones you need and the chat model.</p></header>
+      <p class="security-note">Keys go only to this local server. They stay in its memory for this session and are never written to disk, logs, the catalog, exported evidence, or the model's context. Brevo passwords are typed only on Brevo's own sign-in page.</p>
+      <div class="panel">
+        <h2>Product URL</h2>
+        <form id="product-form" class="inline-form">
+          <label for="product-url" class="sr-only">Product URL</label>
+          <input id="product-url" name="url" value="https://www.brevo.com" maxlength="512" required>
+          <button>Identify product</button>
+        </form>
+        <p id="product-status" class="detail">Waiting for product identification</p>
+        <div id="auth-methods" hidden>
+          <h3>Authentication methods found</h3>
+          <ul id="auth-method-list" class="auth-methods"></ul>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="panel">
+          <div class="panel-heading"><h2>Brevo REST API</h2><span id="rest-status" class="chip">Disconnected</span></div>
+          <p class="detail">In Brevo settings, open <strong>SMTP & API → API Keys</strong> and create an API key.</p>
+          <form id="brevo-form" class="inline-form">
+            <label for="brevo-key" class="sr-only">Brevo API key</label>
+            <input id="brevo-key" name="key" type="password" placeholder="Brevo API key" autocomplete="off" required>
+            <button>Validate key</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2>Brevo MCP</h2><span id="mcp-status" class="chip">Disconnected</span></div>
+          <p class="detail">Under <strong>SMTP & API → API Keys</strong>, enable <strong>Create MCP server API key</strong>. This connection enables listing forms.</p>
+          <form id="mcp-form" class="inline-form">
+            <label for="mcp-key" class="sr-only">Brevo MCP key</label>
+            <input id="mcp-key" name="key" type="password" placeholder="Brevo MCP key" autocomplete="off" required>
+            <button>Validate key</button>
+          </form>
+          <p><button id="disconnect-mcp" class="secondary" type="button">Disconnect MCP</button></p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2>OpenAI API key</h2><span id="model-status" class="chip">Disconnected</span></div>
+          <p class="detail">OpenAI model <strong id="model-name"></strong>. Create a project key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> and paste it here. The chat needs it for every action.</p>
+          <form id="model-form" class="inline-form">
+            <label for="model-key" class="sr-only">OpenAI API key</label>
+            <input id="model-key" name="key" type="password" placeholder="OpenAI API key" autocomplete="off" required>
+            <button>Validate key</button>
+          </form>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h2>Brevo sign-in · private actions</h2><span id="private-status" class="chip">Not connected</span></div>
+        <p class="detail">Private actions have no public API. Open a visible Chromium window, sign in on Brevo's page, complete any device verification, then open <strong>Marketing → Forms</strong>. The app confirms the session with a programmatic read and keeps the window open. Keep it open while you chat.</p>
+        <p><button id="browser-connect" type="button">Open Brevo sign-in</button></p>
+      </div>
+      <button id="disconnect" class="secondary" type="button">Disconnect accounts</button>
+    </section>
+    <section id="catalog" class="view" hidden>
+      <header><h1>Action catalog</h1><p>Browse the Brevo actions, their source, and the evidence collected for each.</p></header>
+      <div class="panel">
+        <div class="panel-heading"><h2>Discovery</h2><span><a id="export-catalog" href="/api/catalog/export" download hidden>Download catalog</a> <button id="discover" type="button">Start discovery</button></span></div>
+        <p id="discovery-status" class="detail"></p>
+        <ol id="stages" class="stages" aria-label="Discovery stages"></ol>
+        <div class="panel-heading discovery-browser"><h3>Guided capture</h3><button id="browser" type="button" class="secondary">Open Brevo sign-in</button></div>
+        <p class="detail">Sign in in Chromium and complete device verification if prompted. In Marketing → Forms, create <code>{{ form_name }}</code>, then return to the forms list.</p>
+        <p id="browser-status" class="detail"></p>
+      </div>
+      <div id="action-list" class="action-list" aria-label="Catalog entries"></div>
+    </section>
+    <section id="chat" class="view" hidden>
+      <header><h1>Chat</h1><p>Request a Brevo action and review the steps that confirmed its result.</p></header>
+      <div class="panel chat">
+        <div class="panel-heading"><h2>Conversation</h2><button type="button" class="secondary" id="new-chat">New chat</button></div>
+        <p class="detail" id="chat-status"></p>
+        <div id="conversation" aria-live="polite"></div>
+        <form id="chat-form">
+          <label for="message" class="sr-only">Message</label>
+          <textarea id="message" name="message" placeholder="Ask to create a contact and add it to a list, create a draft email campaign, list forms, or create a sign-up form" maxlength="3000" rows="3" required></textarea>
+          <div class="panel-heading">
+            <button type="button" class="secondary" id="example" data-example="{{ example }}">Use Eduardo example</button>
+            <button type="button" class="secondary" id="forms-example" data-example="{{ forms_example }}">Use forms example</button>
+            <button type="button" class="secondary" id="campaign-example">Use campaign example</button>
+            <button type="button" class="secondary" id="private-example">Use private example</button>
+            <button id="send" type="submit">Send</button>
+          </div>
+        </form>
+        <a id="export" href="/api/evidence/public" hidden>Download public demo evidence</a>
+        <a id="export-mcp" href="/api/evidence/mcp" hidden>Download MCP read evidence</a>
+        <a id="export-private" href="/api/evidence/private" hidden>Download private action evidence</a>
+        <a id="export-campaign" href="/api/evidence/campaign" hidden>Download campaign evidence</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

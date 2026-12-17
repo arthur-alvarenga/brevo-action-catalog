@@ -1,0 +1,56 @@
+{
+  "action": "create_saved_segment",
+  "capture": {
+    "source": "signed_in_brevo_ui",
+    "method": "POST",
+    "origin": "https://segments-api.brevo.com",
+    "path": "/segment",
+    "request_fields": {
+      "name": "string",
+      "fe_query": "object",
+      "category_id": "string",
+      "source": "string"
+    },
+    "response_status": 201,
+    "response_fields": {
+      "data.id": "integer",
+      "message": "string"
+    }
+  },
+  "independent_control_read": {
+    "operation": "GET /v3/contacts/segments",
+    "matched_creation_id_and_name": true
+  },
+  "official_mcp_check": {
+    "modules": ["brevo_segments", "brevo"],
+    "stage": "initialize",
+    "http_status": 403,
+    "segment_creation_tool_availability": "not_listed_in_official_tool_catalog",
+    "curl_retry": {
+      "module": "brevo",
+      "initialize_http_status": 200,
+      "date": "Tue, 15 Dec 2026 15:35:37 GMT",
+      "cf_ray": "a6a684ec8efb8734-CDG",
+      "content_type": "text/event-stream",
+      "tool_listing": "not_reached",
+      "follow_up": "One initialization succeeded before the initialized notification did not respond. A later initialization timed out without an HTTP status."
+    },
+    "streamable_http_retry": {
+      "initialize_http_status": 200,
+      "initialized_notification_http_status": 202,
+      "tools_list_http_status": 200,
+      "session_id_returned": false,
+      "main_tool_count": 324,
+      "main_matching_tools": ["forms_get_forms", "segments_get_segments"],
+      "segments_module_tools": ["get_segments"]
+    }
+  },
+  "programmatic_replay": {
+    "status": "failed",
+    "test_name": "monarch-replay-406a0a263787",
+    "baseline": "absent",
+    "write_http_status": 403,
+    "follow_up_public_read": "absent",
+    "rejection_source": "undetermined"
+  }
+}

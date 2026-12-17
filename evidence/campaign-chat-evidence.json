@@ -1,0 +1,34 @@
+{
+  "source": "app_fresh_chat",
+  "model": "gpt-5.4-mini",
+  "prompt": "Create a draft email campaign named Monarch draft 6b23f07d with subject Hello from Monarch.",
+  "tool": "create_email_campaign",
+  "steps": [
+    {
+      "action_id": "list_senders",
+      "http_status": 200
+    },
+    {
+      "action_id": "create_email_campaign",
+      "http_status": 201
+    },
+    {
+      "action_id": "get_email_campaign",
+      "http_status": 200
+    }
+  ],
+  "status": "verified",
+  "campaign": {
+    "id": 5,
+    "name": "Monarch draft 6b23f07d",
+    "subject": "Hello from Monarch"
+  },
+  "sent": false,
+  "verification": {
+    "read": "GET /emailCampaigns/{campaignId}",
+    "campaign_confirmed": true,
+    "subject_confirmed": true,
+    "sender_confirmed": true,
+    "draft_confirmed": true
+  }
+}

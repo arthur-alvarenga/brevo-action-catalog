@@ -1,0 +1,22 @@
+{
+  "name": "Brevo",
+  "hosts": ["brevo.com", "www.brevo.com", "app.brevo.com", "login.brevo.com", "api.brevo.com"],
+  "openapi_url": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+  "mcp_url": "https://mcp.brevo.com/v1/brevo/mcp",
+  "sign_in_url": "https://login.brevo.com/",
+  "credentials": {
+    "rest": {
+      "scheme": "api-key",
+      "unlocks": "Public REST actions: contacts, lists, draft campaigns and every documented read",
+      "where": "Brevo → SMTP & API → API Keys → Generate a new API key"
+    },
+    "mcp": {
+      "unlocks": "Public MCP read: list forms",
+      "where": "Brevo → SMTP & API → API Keys → enable Create MCP server API key"
+    },
+    "browser": {
+      "unlocks": "Private actions: create a sign-up form",
+      "where": "Sign in at login.brevo.com in a visible Chromium window that this app opens"
+    }
+  }
+}

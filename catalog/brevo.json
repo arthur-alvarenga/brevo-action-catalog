@@ -1,0 +1,2901 @@
+{
+  "actions": [
+    {
+      "auth": "brevo_api_key",
+      "description": "Find the contact fields available on this account.",
+      "id": "get_contact_attributes",
+      "method": "GET",
+      "operation_id": "getAttributes",
+      "parameters": [],
+      "path": "/contacts/attributes",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "response": {
+                  "value": {
+                    "attributes": [
+                      {
+                        "category": "normal",
+                        "name": "LASTNAME",
+                        "type": "text"
+                      },
+                      {
+                        "category": "normal",
+                        "name": "FIRSTNAME",
+                        "type": "text"
+                      },
+                      {
+                        "category": "normal",
+                        "name": "DOB",
+                        "type": "date"
+                      },
+                      {
+                        "category": "category",
+                        "enumeration": [
+                          {
+                            "label": "Men",
+                            "value": 1,
+                            "valueStr": "1"
+                          },
+                          {
+                            "label": "Women",
+                            "value": 2,
+                            "valueStr": "2"
+                          },
+                          {
+                            "label": "Kid",
+                            "value": 3,
+                            "valueStr": "3"
+                          }
+                        ],
+                        "name": "GENDER",
+                        "type": "text"
+                      },
+                      {
+                        "category": "category",
+                        "enumeration": [
+                          {
+                            "label": "English",
+                            "value": 0,
+                            "valueStr": "en"
+                          },
+                          {
+                            "label": "French",
+                            "value": 0,
+                            "valueStr": "fr"
+                          }
+                        ],
+                        "name": "LANGUAGE",
+                        "type": "text"
+                      },
+                      {
+                        "category": "normal",
+                        "name": "BDO",
+                        "type": "user"
+                      },
+                      {
+                        "category": "normal",
+                        "multiCategoryOptions": [
+                          "USA",
+                          "India",
+                          "France"
+                        ],
+                        "name": "COUNTRY",
+                        "type": "multiple-choice"
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "properties": {
+                  "attributes": {
+                    "description": "Listing of available contact attributes in your account",
+                    "items": {
+                      "properties": {
+                        "calculatedValue": {
+                          "description": "Calculated value formula",
+                          "example": "COUNT[ORDER_ID,ORDER_DATE,==,NOW(-1)]",
+                          "type": "string"
+                        },
+                        "category": {
+                          "description": "Category of the attribute",
+                          "enum": [
+                            "normal",
+                            "transactional",
+                            "category",
+                            "calculated",
+                            "global"
+                          ],
+                          "example": "category",
+                          "type": "string"
+                        },
+                        "enumeration": {
+                          "description": "Parameter only available for \"category\" type attributes.",
+                          "items": {
+                            "properties": {
+                              "label": {
+                                "description": "Label of the \"category\" type attribute",
+                                "example": "Women",
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Numeric ID of the \"category\" type attribute value. Set to 0 when the raw value cannot be converted to an integer (for example non-numeric values such as \"en\" or \"fr\"). Refer to `valueStr` for the original string representation.",
+                                "example": 1,
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "valueStr": {
+                                "description": "String representation of the \"category\" type attribute value. Always contains the original value as stored. Use this field when the attribute value is non-numeric (e.g. \"en\", \"fr\") or when you need the exact string form alongside the numeric `value`.",
+                                "example": "1",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "label",
+                              "value",
+                              "valueStr"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "multiCategoryOptions": {
+                          "description": "Parameter only available for \"multiple-choice\" type attributes.",
+                          "items": {
+                            "description": "Options of the \"multiple-choice\" type attribute",
+                            "example": "USA",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "name": {
+                          "description": "Name of the attribute",
+                          "example": "LASTNAME",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "Type of the attribute",
+                          "enum": [
+                            "text",
+                            "date",
+                            "float",
+                            "id",
+                            "boolean",
+                            "multiple-choice",
+                            "user"
+                          ],
+                          "example": "text",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "category",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "attributes"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "description": "Attributes listed"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "List contact lists, to find a list by its name.",
+      "id": "find_contact_lists",
+      "method": "GET",
+      "operation_id": "getLists",
+      "parameters": [
+        {
+          "description": "Number of documents per page",
+          "in": "query",
+          "name": "limit",
+          "schema": {
+            "default": 10,
+            "format": "int64",
+            "maximum": 50,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "description": "Index of the first document of the page",
+          "in": "query",
+          "name": "offset",
+          "schema": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+          "in": "query",
+          "name": "sort",
+          "required": false,
+          "schema": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/contacts/lists",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "response": {
+                  "value": {
+                    "count": 2,
+                    "lists": [
+                      {
+                        "folderId": 1,
+                        "id": 53,
+                        "name": "Spanish_Speakers",
+                        "totalBlacklisted": 65,
+                        "totalSubscribers": 5432,
+                        "uniqueSubscribers": 5497
+                      },
+                      {
+                        "folderId": 2,
+                        "id": 50,
+                        "name": "Other",
+                        "totalBlacklisted": 765,
+                        "totalSubscribers": 10976,
+                        "uniqueSubscribers": 11741
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "properties": {
+                  "count": {
+                    "description": "Number of lists in your account",
+                    "example": 150,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "lists": {
+                    "description": "Listing of all the lists available in your account",
+                    "items": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/getList"
+                        },
+                        {
+                          "properties": {
+                            "folderId": {
+                              "description": "ID of the folder",
+                              "example": 2,
+                              "format": "int64",
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "folderId"
+                          ],
+                          "type": "object"
+                        }
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "description": "Lists informations"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "Create a contact with account-specific attributes.",
+      "id": "create_contact",
+      "method": "POST",
+      "operation_id": "createContact",
+      "parameters": [],
+      "path": "/contacts",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "attributes": {
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    ]
+                  },
+                  "description": "Pass the set of attributes and their values. The attribute's parameter should be passed in capital letter while creating a contact. Values that don't match the attribute type (e.g. text or string in a date attribute) will be ignored. **These attributes must be present in your Brevo account**. For eg: **{\"FNAME\":\"Elly\", \"LNAME\":\"Roger\", \"COUNTRIES\": [\"India\",\"China\"]}**\n",
+                  "example": {
+                    "COUNTRIES": [
+                      "India",
+                      "China"
+                    ],
+                    "FNAME": "Elly",
+                    "LNAME": "Roger"
+                  },
+                  "type": "object"
+                },
+                "email": {
+                  "description": "Email address of the user. **Mandatory if \"ext_id\"  & \"SMS\" field is not passed.**\n",
+                  "example": "elly@example.com",
+                  "format": "email",
+                  "type": "string"
+                },
+                "emailBlacklisted": {
+                  "description": "Set this field to blacklist the contact for emails (emailBlacklisted = true)",
+                  "example": false,
+                  "type": "boolean"
+                },
+                "ext_id": {
+                  "description": "Pass your own Id to create a contact.",
+                  "example": "externalId",
+                  "type": "string"
+                },
+                "forceMerge": {
+                  "default": false,
+                  "description": "When true, if the contact being created shares an identifier (email, SMS, ext_id, whatsapp, landline) with an existing contact, the two contacts are force-merged. The contact with the most recent `last_modified` timestamp is retained; the other is deleted. When false (default), a 4xx error is returned on identifier conflict.",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "getId": {
+                  "default": false,
+                  "description": "When true, the response returns the `id` of the surviving contact after merge.",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "listIds": {
+                  "description": "Ids of the lists to add the contact to",
+                  "items": {
+                    "description": "Id of the list to add the contact to",
+                    "example": 36,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "smsBlacklisted": {
+                  "description": "Set this field to blacklist the contact for SMS (smsBlacklisted = true)",
+                  "example": false,
+                  "type": "boolean"
+                },
+                "smtpBlacklistSender": {
+                  "description": "transactional email forbidden sender for contact. Use only for email Contact ( only available if updateEnabled = true )",
+                  "items": {
+                    "format": "email",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "updateEnabled": {
+                  "default": false,
+                  "description": "Facilitate to update the existing contact in the same request (updateEnabled = true)",
+                  "example": false,
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "Values to create a contact",
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "response": {
+                  "value": {
+                    "id": 21
+                  }
+                }
+              },
+              "schema": {
+                "properties": {
+                  "id": {
+                    "description": "ID of the contact when a new contact is created",
+                    "example": 122,
+                    "format": "int64",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "description": "Contact created"
+        },
+        "204": {
+          "content": {},
+          "description": "Contact updated"
+        },
+        "400": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contactErrorModel"
+              }
+            }
+          },
+          "description": "bad request"
+        },
+        "425": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contactErrorModel"
+              }
+            }
+          },
+          "description": "Too Early"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "Add an existing contact to a list.",
+      "id": "add_contact_to_list",
+      "method": "POST",
+      "operation_id": "addContactToList",
+      "parameters": [
+        {
+          "description": "Id of the list",
+          "in": "path",
+          "name": "listId",
+          "required": true,
+          "schema": {
+            "format": "int64",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/contacts/lists/{listId}/contacts/add",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "emailsArray": {
+                "description": "Add existing contacts to a specific list by providing their email addresses, numeric IDs, or EXT_ID attributes. Only one type of identifier can be used per request, with a maximum of 150 contacts per call. The response includes separate arrays for successfully added and failed contacts. For bulk additions exceeding 150 contacts, use the /contacts/import endpoint instead.",
+                "summary": "Passing emails array",
+                "value": {
+                  "emails": [
+                    "jeff32@example.com",
+                    "jim56@example.com"
+                  ]
+                }
+              },
+              "extIdsArray": {
+                "summary": "Passing extIds array",
+                "value": {
+                  "extIds": [
+                    "ext234",
+                    "ext456"
+                  ]
+                }
+              },
+              "idsArray": {
+                "summary": "Passing ids array",
+                "value": {
+                  "ids": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "oneOf": [
+                {
+                  "properties": {
+                    "emails": {
+                      "description": "Emails to add to a list. You can pass a **maximum of 150 emails** for addition in one request. **_If you need to add the emails in bulk, please prefer /contacts/import api._**\n",
+                      "items": {
+                        "description": "Email to add to a list",
+                        "example": "john.smith@contact.com",
+                        "format": "email",
+                        "type": "string"
+                      },
+                      "maxItems": 150,
+                      "minItems": 1,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "ids": {
+                      "description": "IDs to add to a list. You can pass a **maximum of 150 IDs** for addition in one request. **_If you need to add the emails in bulk, please prefer /contacts/import api._**\n",
+                      "items": {
+                        "description": "ID to add to a list",
+                        "example": 10,
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "maxItems": 150,
+                      "minItems": 1,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "extIds": {
+                      "description": "EXT_ID attributes to add to a list. You can pass a **maximum of 150 EXT_ID attributes** for addition in one request. **_If you need to add the emails in bulk, please prefer /contacts/import api._**\n",
+                      "items": {
+                        "description": "EXT_ID to add to a list",
+                        "example": "ext132",
+                        "type": "string"
+                      },
+                      "maxItems": 150,
+                      "minItems": 1,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "description": "Emails addresses OR IDs OR EXT_ID attributes of the contacts",
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "emailsArray": {
+                  "summary": "Response example when emails array is passed",
+                  "value": {
+                    "failure": [
+                      "david@example.com"
+                    ],
+                    "success": [
+                      "jeff32@example.com",
+                      "jim56@example.com"
+                    ]
+                  }
+                },
+                "extIdsArray": {
+                  "summary": "Response example when extIds array is passed",
+                  "value": {
+                    "failure": [
+                      "ext345"
+                    ],
+                    "success": [
+                      "ext123"
+                    ]
+                  }
+                },
+                "idsArray": {
+                  "summary": "Response example when ids array is passed",
+                  "value": {
+                    "failure": [
+                      5
+                    ],
+                    "success": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/postContactInfo"
+              }
+            }
+          },
+          "description": "All contacts have been added successfully to the list with details of failed ones"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        },
+        "404": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/errorModel"
+              }
+            }
+          },
+          "description": "List ID not found"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "Read back a contact's attributes and list memberships.",
+      "id": "get_contact",
+      "method": "GET",
+      "operation_id": "getContactInfo",
+      "parameters": [
+        {
+          "description": "Email (urlencoded) OR ID of the contact OR its SMS attribute value OR EXT_ID attribute (urlencoded)",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "schema": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        {
+          "description": "email_id for Email, phone_id for SMS attribute, contact_id for ID of the contact, ext_id for EXT_ID attribute, whatsapp_id for WHATSAPP attribute, landline_number_id for LANDLINE_NUMBER attribute",
+          "in": "query",
+          "name": "identifierType",
+          "schema": {
+            "enum": [
+              "email_id",
+              "phone_id",
+              "contact_id",
+              "ext_id",
+              "whatsapp_id",
+              "landline_number_id"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) of the statistic events specific to campaigns. Must be lower than equal to endDate. Must not be greater than the current date.\n",
+          "in": "query",
+          "name": "startDate",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) of the statistic events specific to campaigns. Must be greater than equal to startDate. Must not be greater than the current date.\n",
+          "in": "query",
+          "name": "endDate",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/contacts/{identifier}",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "response": {
+                  "value": {
+                    "attributes": {
+                      "ADDRESS": "987 5th avenue",
+                      "AREA": "NY",
+                      "CITY": "New-York",
+                      "CIV": "1",
+                      "DOB": "1986-04-13",
+                      "FIRST_NAME": "Peggy",
+                      "LAST_NAME": "Rain",
+                      "SMS": "3087433387669",
+                      "ZIP_CODE": "87544"
+                    },
+                    "createdAt": "2017-05-02T16:40:31Z",
+                    "email": "peggy.rain@example.com",
+                    "emailBlacklisted": false,
+                    "id": 42,
+                    "listIds": [
+                      40
+                    ],
+                    "modifiedAt": "2017-05-02T16:40:31Z",
+                    "smsBlacklisted": false,
+                    "statistics": {
+                      "clicked": [
+                        {
+                          "campaignId": 21,
+                          "links": [
+                            {
+                              "count": 2,
+                              "eventTime": "2016-05-03T21:25:01Z",
+                              "ip": "66.249.93.118",
+                              "url": "https://url.domain.com/fbe5387ec717e333628380454f68670010b205ff/1/go?uid={EMAIL}&utm_source=brevo&utm_campaign=test_camp&utm_medium=email"
+                            }
+                          ]
+                        }
+                      ],
+                      "delivered": [
+                        {
+                          "campaignId": 21,
+                          "count": 2,
+                          "eventTime": "2016-05-03T21:24:56Z",
+                          "ip": "66.249.93.118"
+                        }
+                      ],
+                      "messagesSent": [
+                        {
+                          "campaignId": 21,
+                          "eventTime": "2016-05-03T20:15:13Z"
+                        },
+                        {
+                          "campaignId": 42,
+                          "eventTime": "2016-10-17T10:30:01Z"
+                        }
+                      ],
+                      "opened": [
+                        {
+                          "campaignId": 21,
+                          "count": 2,
+                          "eventTime": "2016-05-03T21:24:56Z",
+                          "ip": "66.249.93.118"
+                        },
+                        {
+                          "campaignId": 68,
+                          "count": 1,
+                          "eventTime": "2017-01-30T13:56:40Z",
+                          "ip": "66.249.93.217"
+                        }
+                      ]
+                    },
+                    "whatsappBlacklisted": false
+                  }
+                }
+              },
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/getContactDetails"
+                  },
+                  {
+                    "properties": {
+                      "statistics": {
+                        "description": "Campaign statistics of the contact",
+                        "properties": {
+                          "clicked": {
+                            "description": "Listing of the clicks generated by the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "links": {
+                                  "description": "Listing of the clicked links for the campaign",
+                                  "items": {
+                                    "properties": {
+                                      "count": {
+                                        "description": "Number of clicks on this link for the campaign",
+                                        "example": 1,
+                                        "format": "int64",
+                                        "type": "integer"
+                                      },
+                                      "eventTime": {
+                                        "description": "UTC date-time of the event",
+                                        "example": "2017-03-12T20:15:13Z",
+                                        "type": "string"
+                                      },
+                                      "ip": {
+                                        "description": "IP from which the user has clicked on the link",
+                                        "example": "165.87.3.15",
+                                        "type": "string"
+                                      },
+                                      "url": {
+                                        "description": "URL of the clicked link",
+                                        "example": "www.myshop.com",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "count",
+                                      "eventTime",
+                                      "ip",
+                                      "url"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "links"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "complaints": {
+                            "description": "Listing of the complaints generated by the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "eventTime"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "delivered": {
+                            "description": "Listing of the delivered campaign for the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "eventTime"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "hardBounces": {
+                            "description": "Listing of the hard bounces generated by the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "eventTime"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "messagesSent": {
+                            "description": "Listing of the sent campaign for the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "eventTime"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "opened": {
+                            "description": "Listing of the openings generated by the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "count": {
+                                  "description": "Number of openings for the campaign",
+                                  "example": 1,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                },
+                                "ip": {
+                                  "description": "IP from which the user has opened the email",
+                                  "example": "165.87.3.15",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "count",
+                                "eventTime",
+                                "ip"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "softBounces": {
+                            "description": "Listing of the soft bounces generated by the contact",
+                            "items": {
+                              "properties": {
+                                "campaignId": {
+                                  "description": "ID of the campaign which generated the event",
+                                  "example": 3,
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "eventTime": {
+                                  "description": "UTC date-time of the event",
+                                  "example": "2017-03-12T20:15:13Z",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "campaignId",
+                                "eventTime"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "transacAttributes": {
+                            "description": "Listing of the transactional attributes for the contact",
+                            "items": {
+                              "properties": {},
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "unsubscriptions": {
+                            "description": "Listing of the unsubscription for the contact",
+                            "properties": {
+                              "adminUnsubscription": {
+                                "description": "Contact has been unsubscribed from the administrator",
+                                "items": {
+                                  "properties": {
+                                    "eventTime": {
+                                      "description": "UTC date-time of the event",
+                                      "example": "2017-03-12T20:15:13Z",
+                                      "type": "string"
+                                    },
+                                    "ip": {
+                                      "description": "IP from which the user has been unsubscribed",
+                                      "example": "165.87.3.15",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "eventTime"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "userUnsubscription": {
+                                "description": "Contact unsubscribe via unsubscription link in a campaign",
+                                "items": {
+                                  "properties": {
+                                    "campaignId": {
+                                      "description": "ID of the campaign which generated the event",
+                                      "example": 3,
+                                      "format": "int64",
+                                      "type": "integer"
+                                    },
+                                    "eventTime": {
+                                      "description": "UTC date-time of the event",
+                                      "example": "2017-03-12T20:15:13Z",
+                                      "type": "string"
+                                    },
+                                    "ip": {
+                                      "description": "IP from which the user has unsubscribed",
+                                      "example": "165.87.3.15",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "campaignId",
+                                    "eventTime"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "adminUnsubscription",
+                              "userUnsubscription"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "statistics"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            }
+          },
+          "description": "Contact informations"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        },
+        "404": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/errorModel"
+              }
+            }
+          },
+          "description": "Contact not found"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "List the account's senders to pick an active one.",
+      "id": "list_senders",
+      "method": "GET",
+      "operation_id": "getSenders",
+      "parameters": [
+        {
+          "description": "Filter your senders for a specific ip. **Available for dedicated IP usage only**\n",
+          "in": "query",
+          "name": "ip",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "description": "Filter your senders for a specific domain",
+          "in": "query",
+          "name": "domain",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/senders",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "dedicated_ip_example": {
+                  "summary": "Example response for accounts with dedicated IPs",
+                  "value": {
+                    "senders": [
+                      {
+                        "active": true,
+                        "email": "marketing@example.com",
+                        "id": 10,
+                        "ips": [
+                          {
+                            "domain": "example.com",
+                            "ip": "203.0.113.100",
+                            "weight": 100
+                          }
+                        ],
+                        "name": "Marketing"
+                      },
+                      {
+                        "active": false,
+                        "email": "newsletter@example.com",
+                        "id": 11,
+                        "ips": [
+                          {
+                            "domain": "example.com",
+                            "ip": "203.0.113.100",
+                            "weight": 50
+                          },
+                          {
+                            "domain": "news.example.com",
+                            "ip": "203.0.113.101",
+                            "weight": 50
+                          }
+                        ],
+                        "name": "Newsletter"
+                      }
+                    ]
+                  }
+                },
+                "standard_account_example": {
+                  "summary": "Typical response for standard accounts (no dedicated IPs)",
+                  "value": {
+                    "senders": [
+                      {
+                        "active": true,
+                        "email": "support@example.com",
+                        "id": 1,
+                        "ips": [],
+                        "name": "Support Team"
+                      },
+                      {
+                        "active": false,
+                        "email": "hello@example.com",
+                        "id": 3,
+                        "ips": [],
+                        "name": "Customer Service"
+                      },
+                      {
+                        "active": false,
+                        "email": "marketing@testcompany.com",
+                        "id": 5,
+                        "ips": [],
+                        "name": "Marketing Team"
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "properties": {
+                  "senders": {
+                    "description": "List of the senders available in your account",
+                    "items": {
+                      "properties": {
+                        "active": {
+                          "description": "Status of sender (true=activated, false=deactivated)",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "email": {
+                          "description": "From Email associated to the sender",
+                          "example": "support@example.com",
+                          "format": "email",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Id of the sender",
+                          "example": 1,
+                          "format": "int64",
+                          "type": "integer"
+                        },
+                        "ips": {
+                          "description": "List of dedicated IP(s) available in the account. This\ndata is displayed only for dedicated IPs. For standard accounts,\nthis will be an empty array.",
+                          "items": {
+                            "properties": {
+                              "domain": {
+                                "description": "Domain of the IP",
+                                "example": "example.com",
+                                "type": "string"
+                              },
+                              "ip": {
+                                "description": "Dedicated IP available in your account",
+                                "example": "203.0.113.100",
+                                "type": "string"
+                              },
+                              "weight": {
+                                "description": "Weight of the IP for this sender",
+                                "example": 50,
+                                "format": "int64",
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "domain",
+                              "ip",
+                              "weight"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "name": {
+                          "description": "From Name associated to the sender",
+                          "example": "Support Team",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "active",
+                        "email",
+                        "id",
+                        "name",
+                        "ips"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "description": "List of senders retrieved successfully"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "Create an email campaign as a draft.",
+      "id": "create_email_campaign",
+      "method": "POST",
+      "operation_id": "createEmailCampaign",
+      "parameters": [],
+      "path": "/emailCampaigns",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "abTesting": {
+                  "default": false,
+                  "description": "Status of A/B Test. abTesting = false means it is disabled & abTesting = true means it is enabled. **subjectA, subjectB, splitRule, winnerCriteria & winnerDelay** will be considered when abTesting is set to true. subjectA & subjectB are mandatory together & subject if passed is ignored. **Can be set to true only if sendAtBestTime is false**. You will be able to set up two subject lines for your campaign and send them to a random sample of your total recipients. Half of the test group will receive version A, and the other half will receive version B\n",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "attachmentUrl": {
+                  "description": "Absolute url of the attachment (no local file). Extension allowed: #### xlsx, xls, ods, docx, docm, doc, csv, pdf, txt, gif, jpg, jpeg, png, tif, tiff, rtf, bmp, cgm, css, shtml, html, htm, zip, xml, ppt, pptx, tar, ez, ics, mobi, msg, pub and eps\n",
+                  "example": "https://attachment.domain.com",
+                  "format": "url",
+                  "type": "string"
+                },
+                "emailExpirationDate": {
+                  "description": "To reduce your carbon footprint, set an expiration date for your email. If supported, it will be automatically deleted from the recipient’s inbox, saving storage space and energy. Learn more about setting an email expiration date. For reference , ``https://help.brevo.com/hc/en-us/articles/4413566705298-Create-an-email-campaign``",
+                  "properties": {
+                    "duration": {
+                      "description": "Duration of the email expiry. maximum duration can be 3600 days or 480 weeks or 120 months.",
+                      "example": 30,
+                      "format": "int64",
+                      "maximum": 3600,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "unit": {
+                      "description": "unit of the duration",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months"
+                      ],
+                      "example": "weeks",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "footer": {
+                  "description": "Footer of the email campaign",
+                  "example": "[DEFAULT_FOOTER]",
+                  "type": "string"
+                },
+                "header": {
+                  "description": "Header of the email campaign",
+                  "example": "[DEFAULT_HEADER]",
+                  "type": "string"
+                },
+                "htmlContent": {
+                  "description": "**Mandatory if htmlUrl and templateId are empty.** Body of the message (HTML). Must have more than 10 characters and be less than 1MB in size. Cannot be used together with `htmlUrl` or `templateId`.\n",
+                  "example": "<!DOCTYPE html> <html> <body> <h1>Confirm you email</h1> <p>Please confirm your email address by clicking on the link below</p> </body> </html>",
+                  "type": "string"
+                },
+                "htmlUrl": {
+                  "description": "**Mandatory if htmlContent and templateId are empty.** URL to the message (HTML). Cannot be used together with `htmlContent` or `templateId`. For example: **https://html.domain.com**\n",
+                  "example": "https://html.domain.com",
+                  "format": "url",
+                  "type": "string"
+                },
+                "increaseRate": {
+                  "description": "**Mandatory if ipWarmupEnable is set to true**. Set a percentage increase rate for warming up your ip. We recommend you set the increase rate to 30% per day. If you want to send the same number of emails every day, set the daily increase value to 0%.\n",
+                  "example": 70,
+                  "format": "int64",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "initialQuota": {
+                  "description": "**Mandatory if ipWarmupEnable is set to true**. Set an initial quota greater than 1 for warming up your ip. We recommend you set a value of 3000.\n",
+                  "example": 3000,
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "inlineImageActivation": {
+                  "default": false,
+                  "description": "Use true to embedded the images in your email. Final size of the email should be less than **4MB**. Campaigns with embedded images can _not be sent to more than 5000 contacts_\n",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "ipWarmupEnable": {
+                  "default": false,
+                  "description": "**Available for dedicated ip clients**. Set this to true if you wish to warm up your ip.\n",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "mirrorActive": {
+                  "description": "Use true to enable the mirror link",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "name": {
+                  "description": "Name of the campaign",
+                  "example": "Newsletter - May 2017",
+                  "type": "string"
+                },
+                "params": {
+                  "additionalProperties": {},
+                  "description": "Pass the set of attributes to customize the type classic campaign. For example: **{\"FNAME\":\"Joe\", \"LNAME\":\"Doe\"}**. Only available if **type** is **classic**. It's considered only if campaign is in _New Template Language format_. The New Template Language is dependent on the values of **subject, htmlContent/htmlUrl, sender.name & toField**\n",
+                  "example": {
+                    "FNAME": "Joe",
+                    "LNAME": "Doe"
+                  },
+                  "type": "object"
+                },
+                "previewText": {
+                  "description": "Preview text or preheader of the email campaign",
+                  "example": "Thanks for your order!",
+                  "type": "string"
+                },
+                "recipients": {
+                  "description": "Segment ids and List ids to include/exclude from campaign",
+                  "properties": {
+                    "exclusionListIds": {
+                      "description": "List ids to exclude from the campaign",
+                      "items": {
+                        "example": 8,
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "exclusionSegmentIds": {
+                      "description": "Segment ids which have to be excluded from a campaign.\n",
+                      "items": {
+                        "example": 13,
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "listIds": {
+                      "description": "**Mandatory if scheduledAt is not empty**. List Ids to send the campaign to\n",
+                      "items": {
+                        "example": 32,
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "segmentIds": {
+                      "description": "**Mandatory if listIds are not used**. Segment ids to send the campaign to.\n",
+                      "items": {
+                        "example": 23,
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                "replyTo": {
+                  "description": "Email on which the campaign recipients will be able to reply to",
+                  "example": "support@myshop.com",
+                  "format": "email",
+                  "type": "string"
+                },
+                "scheduledAt": {
+                  "description": "Sending UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result**. If sendAtBestTime is set to true, your campaign will be sent according to the date passed (ignoring the time part). For example: **2017-06-01T12:30:00+02:00**\n",
+                  "example": "2017-06-01T12:30:00+02:00",
+                  "type": "string"
+                },
+                "sendAtBestTime": {
+                  "default": false,
+                  "description": "Set this to true if you want to send your campaign at best time.",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "sender": {
+                  "description": "Sender details including id or email and name (optional). Only one of either Sender’s email or Sender’s ID shall be passed in one request at a time. Passing both `email` and `id` will result in an error. For example: **{\"name\":\"xyz\", \"email\":\"example@abc.com\"}** or **{\"name\":\"xyz\", \"id\":123}**\n",
+                  "properties": {
+                    "email": {
+                      "description": "Sender email. Must be a valid email address. Cannot be used together with `id` in the same request.\n",
+                      "example": "newsletter@myshop.com",
+                      "format": "email",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "Select the sender for the campaign on the basis of sender id. Cannot be used together with `email` in the same request. _In order to select a sender with a specific pool of IPs, dedicated IP users shall pass id (instead of email)._\n",
+                      "example": 3,
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "description": "Sender Name",
+                      "example": "Mary from MyShop",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "splitRule": {
+                  "description": "Add the size of your test groups. **Mandatory if abTesting = true & 'recipients' is passed**. We'll send version A and B to a random sample of recipients, and then the winning version to everyone else\n",
+                  "example": 50,
+                  "format": "int64",
+                  "maximum": 50,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "subject": {
+                  "description": "Subject of the campaign. **Mandatory if abTesting is false**. Ignored if abTesting is true.\n",
+                  "example": "Discover the New Collection !",
+                  "type": "string"
+                },
+                "subjectA": {
+                  "description": "Subject A of the campaign. **Mandatory if abTesting = true**. subjectA & subjectB should have unique value\n",
+                  "example": "Discover the New Collection!",
+                  "type": "string"
+                },
+                "subjectB": {
+                  "description": "Subject B of the campaign. **Mandatory if abTesting = true**. subjectA & subjectB should have unique value\n",
+                  "example": "Want to discover the New Collection?",
+                  "type": "string"
+                },
+                "tag": {
+                  "description": "Tag of the campaign",
+                  "example": "Newsletter",
+                  "type": "string"
+                },
+                "templateId": {
+                  "description": "**Mandatory if htmlContent and htmlUrl are empty.** Id of the transactional email template with status _active_. Used to copy only its content fetched from htmlContent/htmlUrl to an email campaign for RSS feature. Cannot be used together with `htmlContent` or `htmlUrl`.\n",
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "toField": {
+                  "description": "To personalize the **To** Field. If you want to include the first name and last name of your recipient, add **{FNAME} {LNAME}**. These contact attributes must already exist in your Brevo account. If input parameter **params** used please use **{{contact.FNAME}} {{contact.LNAME}}** for personalization\n",
+                  "example": "{FNAME} {LNAME}",
+                  "type": "string"
+                },
+                "unsubscriptionPageId": {
+                  "description": "Enter an unsubscription page id. The page id is a 24 digit alphanumeric id that can be found in the URL when editing the page. If not entered, then the default unsubscription page will be used.\n",
+                  "example": "62cbb7fabbe85021021aac52",
+                  "type": "string"
+                },
+                "updateFormId": {
+                  "description": "**Mandatory if templateId is used containing the {{ update_profile }} tag**. Enter an update profile form id. The form id is a 24 digit alphanumeric id that can be found in the URL when editing the form. If not entered, then the default update profile form will be used.\n",
+                  "example": "6313436b9ad40e23b371d095",
+                  "type": "string"
+                },
+                "utmCampaign": {
+                  "description": "Customize the utm_campaign value. If this field is empty, the campaign name will be used. Only alphanumeric characters and spaces are allowed",
+                  "example": "NL_05_2017",
+                  "type": "string"
+                },
+                "utmContent": {
+                  "description": "Customize the utm_content value. Appears on outgoing tracking links alongside utm_campaign. Only alphanumeric characters and spaces are allowed",
+                  "example": "hero_button",
+                  "type": "string"
+                },
+                "utmId": {
+                  "description": "Customize the utm_id value. Appears on outgoing tracking links alongside utm_campaign. When omitted or empty, the utm_id entry from the account's global utm_settings is used if enabled; otherwise no utm_id parameter is emitted.",
+                  "example": "promo_042",
+                  "type": "string"
+                },
+                "utmMedium": {
+                  "description": "Customize the utm_medium value. When omitted or empty, the utm_medium entry from the account's global utm_settings is used if set; otherwise the default `email` is used.",
+                  "example": "email",
+                  "type": "string"
+                },
+                "utmSource": {
+                  "description": "Customize the utm_source value. When omitted or empty, the utm_source entry from the account's global utm_settings is used if set; otherwise the account default (`brevo` or `sendinblue`) is used.",
+                  "example": "brevo",
+                  "type": "string"
+                },
+                "utmTerm": {
+                  "description": "Customize the utm_term value. Appears on outgoing tracking links alongside utm_campaign. Only alphanumeric characters and spaces are allowed",
+                  "example": "summer_sale",
+                  "type": "string"
+                },
+                "winnerCriteria": {
+                  "description": "Choose the metrics that will determinate the winning version. **Mandatory if _splitRule_ >= 1 and < 50**. If splitRule = 50, `winnerCriteria` is ignored if passed\n",
+                  "enum": [
+                    "open",
+                    "click"
+                  ],
+                  "example": "open",
+                  "type": "string"
+                },
+                "winnerDelay": {
+                  "description": "Choose the duration of the test in hours. Maximum is 7 days, pass 24*7 = 168 hours. The winning version will be sent at the end of the test. **Mandatory if _splitRule_ >= 1 and < 50**. If splitRule = 50, `winnerDelay` is ignored if passed\n",
+                  "example": 50,
+                  "format": "int64",
+                  "maximum": 168,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "sender"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "Values to create a campaign",
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "$ref": "#/components/responses/createModel"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        },
+        "405": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/errorModel"
+              }
+            }
+          },
+          "description": "Method not allowed. Returned when using sendAtBestTime or abTesting features without the required premium plan."
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_api_key",
+      "description": "Read back an email campaign's name, sender and status.",
+      "id": "get_email_campaign",
+      "method": "GET",
+      "operation_id": "getEmailCampaign",
+      "parameters": [
+        {
+          "description": "Id of the campaign",
+          "in": "path",
+          "name": "campaignId",
+          "required": true,
+          "schema": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "Filter on the type of statistics required. Example: **globalStats** value will only fetch globalStats info of the campaign in the returned response. `statsByDevice` and `statsByBrowser` are only available when retrieving a single campaign (not in the list endpoint).",
+          "in": "query",
+          "name": "statistics",
+          "required": false,
+          "schema": {
+            "enum": [
+              "globalStats",
+              "linksStats",
+              "statsByDomain",
+              "statsByDevice",
+              "statsByBrowser"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "description": "Use this flag to exclude htmlContent from the response body. If set to **true**, htmlContent field will be returned as empty string in the response body",
+          "in": "query",
+          "name": "excludeHtmlContent",
+          "schema": {
+            "enum": [
+              true,
+              false
+            ],
+            "type": "boolean"
+          }
+        }
+      ],
+      "path": "/emailCampaigns/{campaignId}",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "response": {
+                  "value": {
+                    "attachmentFile": "http://img.mailinblue.com/{clientID-campaignID}/attachments/{fileName}",
+                    "createdAt": "2017-05-01T12:30:00Z",
+                    "footer": "[DEFAULT_FOOTER]",
+                    "header": "[DEFAULT_HEADER]",
+                    "htmlContent": "This is my HTML Content",
+                    "id": 22,
+                    "inlineImageActivation": true,
+                    "mirrorActive": true,
+                    "modifiedAt": "2017-05-01T12:30:00Z",
+                    "name": "Weekly - 1",
+                    "previewText": "your weekly newsletter",
+                    "recipients": {
+                      "exclusionLists": [
+                        45
+                      ],
+                      "lists": [
+                        22
+                      ]
+                    },
+                    "recurring": false,
+                    "replyTo": "replyto@domain.com",
+                    "scheduledAt": "2017-09-22T12:30:00Z",
+                    "sender": {
+                      "email": "newsletter@mycompany.com",
+                      "id": 26,
+                      "name": "Newsletter"
+                    },
+                    "shareLink": "http://dhh.brevo.com/fhsgccc.html?t=9865448900",
+                    "statistics": {
+                      "campaignStats": [
+                        {
+                          "clickers": 2665,
+                          "complaints": 1,
+                          "deferred": 30,
+                          "delivered": 19765,
+                          "hardBounces": 87,
+                          "listId": 22,
+                          "sent": 19887,
+                          "softBounces": 100,
+                          "trackableViews": 5661,
+                          "uniqueClicks": 2300,
+                          "uniqueViews": 7779,
+                          "unsubscriptions": 2,
+                          "viewed": 8999
+                        }
+                      ],
+                      "globalStats": {
+                        "appleMppOpens": 10,
+                        "clickers": 2665,
+                        "complaints": 1,
+                        "delivered": 19765,
+                        "estimatedViews": 560,
+                        "hardBounces": 87,
+                        "opensRate": 24.59,
+                        "sent": 19887,
+                        "softBounces": 100,
+                        "trackableViews": 5661,
+                        "trackableViewsRate": 23.45,
+                        "uniqueClicks": 2300,
+                        "uniqueViews": 7779,
+                        "unsubscriptions": 2,
+                        "viewed": 8999
+                      },
+                      "linksStats": {
+                        "http://myUrl1.domain.com": {
+                          "nbClick": 80
+                        },
+                        "http://myUrl2.domain.com": {
+                          "nbClick": 80
+                        },
+                        "http://myUrl3.domain.com": {
+                          "nbClick": 80
+                        }
+                      },
+                      "mirrorClick": 120,
+                      "remaining": 1000,
+                      "statsByBrowser": {
+                        "internetExplorer": {
+                          "clickers": 0,
+                          "uniqueClicks": 0,
+                          "uniqueViews": 0,
+                          "viewed": 1
+                        },
+                        "safari": {
+                          "clickers": 1,
+                          "uniqueClicks": 0,
+                          "uniqueViews": 0,
+                          "viewed": 1
+                        },
+                        "thunderbird": {
+                          "clickers": 1,
+                          "uniqueClicks": 0,
+                          "uniqueViews": 0,
+                          "viewed": 1
+                        }
+                      },
+                      "statsByDevice": {
+                        "desktop": {
+                          "mac": {
+                            "clickers": 1,
+                            "uniqueClicks": 0,
+                            "uniqueViews": 1,
+                            "viewed": 2
+                          }
+                        },
+                        "mobile": {
+                          "androidMobile": {
+                            "clickers": 1,
+                            "uniqueClicks": 0,
+                            "uniqueViews": 0,
+                            "viewed": 1
+                          },
+                          "iPhone": {
+                            "clickers": 1,
+                            "uniqueClicks": 0,
+                            "uniqueViews": 0,
+                            "viewed": 2
+                          }
+                        }
+                      },
+                      "statsByDomain": {
+                        "gmail": {
+                          "clickers": 2665,
+                          "complaints": 1,
+                          "deferred": 30,
+                          "delivered": 19765,
+                          "hardBounces": 87,
+                          "sent": 19887,
+                          "softBounces": 100,
+                          "uniqueClicks": 2300,
+                          "uniqueViews": 7779,
+                          "unsubscriptions": 2,
+                          "viewed": 8999
+                        }
+                      }
+                    },
+                    "status": "draft",
+                    "subject": "Week 1 - Newsletter",
+                    "tag": "Newsletter",
+                    "tags": [
+                      "Newsletter",
+                      "Weekly"
+                    ],
+                    "testSent": false,
+                    "toField": "{FNAME} {LNAME}",
+                    "type": "classic"
+                  }
+                }
+              },
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/getExtendedCampaignOverview"
+                  },
+                  {
+                    "properties": {
+                      "recipients": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/getCampaignRecipients"
+                          }
+                        ],
+                        "type": "object"
+                      },
+                      "statistics": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/getExtendedCampaignStats"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "recipients",
+                      "statistics"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            }
+          },
+          "description": "Email campaign information"
+        },
+        "400": {
+          "$ref": "#/components/responses/errorModel"
+        },
+        "404": {
+          "$ref": "#/components/responses/errorModel"
+        }
+      },
+      "transport": "rest",
+      "visibility": "public"
+    },
+    {
+      "auth": "brevo_mcp_token",
+      "description": "List forms on the connected Brevo account.",
+      "id": "list_forms",
+      "input_schema": {
+        "properties": {
+          "limit": {
+            "description": "Optional. Number of results, 1 to 100 (default 50).",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Optional. Number of results to skip, for paging with `limit`.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Optional. Only forms of this type (update is an update-profile form).",
+            "enum": [
+              "subscription",
+              "unsubscription",
+              "update"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "observed_form_fields": {
+        "id": "string",
+        "name": "string"
+      },
+      "tool_name": "forms_get_forms",
+      "transport": "mcp",
+      "visibility": "public"
+    }
+  ],
+  "components": {
+    "responses": {
+      "createModel": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "id": {
+                  "description": "ID of the object created",
+                  "example": 5,
+                  "format": "int64",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "successfully created"
+      },
+      "errorModel": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "code": {
+                  "description": "Error code displayed in case of a failure",
+                  "enum": [
+                    "invalid_parameter",
+                    "missing_parameter",
+                    "out_of_range",
+                    "campaign_processing",
+                    "campaign_sent",
+                    "document_not_found",
+                    "not_enough_credits",
+                    "permission_denied",
+                    "duplicate_parameter",
+                    "duplicate_request",
+                    "method_not_allowed",
+                    "unauthorized",
+                    "account_under_validation",
+                    "not_acceptable",
+                    "bad_request",
+                    "unprocessable_entity",
+                    "Domain does not exist",
+                    "Contact email not found",
+                    "Attribute not found",
+                    "Category id not found",
+                    "Invalid parameters passed",
+                    "Record(s) for identifier not found",
+                    "Returned when query params are invalid",
+                    "Returned when invalid data posted",
+                    "Feed not found",
+                    "Campaign ID not found",
+                    "api-key not found",
+                    "DMARC policy requires domain authentication",
+                    "DNS records not properly configured",
+                    "Invalid OTP code provided",
+                    "OTP code has expired",
+                    "Domain already exists in your account",
+                    "The sum of all IP weights must equal 100",
+                    "Authentication failed",
+                    "Insufficient credits",
+                    "Request already processed"
+                  ],
+                  "example": "method_not_allowed",
+                  "type": "string"
+                },
+                "message": {
+                  "description": "Readable message associated to the failure",
+                  "example": "POST Method is not allowed on this path",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "bad request"
+      }
+    },
+    "schemas": {
+      "ConsentGroupItem": {
+        "description": "A contact's membership status in a single consent group.",
+        "properties": {
+          "id": {
+            "description": "ID of the consent group",
+            "example": 42,
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "description": "The contact's subscription status within this consent group",
+            "enum": [
+              "subscribed",
+              "unsubscribed"
+            ],
+            "example": "subscribed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "type": "object"
+      },
+      "contactErrorModel": {
+        "properties": {
+          "code": {
+            "description": "Error code displayed in case of a failure",
+            "enum": [
+              "invalid_parameter",
+              "missing_parameter",
+              "document_not_found",
+              "account_in_process",
+              "duplicate_parameter",
+              "method_not_allowed",
+              "out_of_range"
+            ],
+            "example": "duplicate_parameter",
+            "type": "string"
+          },
+          "message": {
+            "description": "Readable message associated to the failure",
+            "example": "email is already associated with another Contact",
+            "type": "string"
+          },
+          "metadata": {
+            "description": "Additional information about the error",
+            "example": {
+              "duplicate_identifiers": [
+                "email"
+              ]
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "errorModel": {
+        "properties": {
+          "code": {
+            "description": "Error code displayed in case of a failure",
+            "example": "method_not_allowed",
+            "type": "string"
+          },
+          "message": {
+            "description": "Readable message associated to the failure",
+            "example": "POST Method is not allowed on this path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
+      "getCampaignRecipients": {
+        "properties": {
+          "excludedSegments": {
+            "description": "Segment IDs excluded from the campaign",
+            "items": {
+              "description": "Segment ID excluded from the campaign",
+              "example": 14,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "exclusionLists": {
+            "items": {
+              "description": "List IDs excluded of the campaign",
+              "example": 13,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "lists": {
+            "items": {
+              "description": "List IDs included in the campaign",
+              "example": 21,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "segments": {
+            "description": "Segment IDs included in the campaign",
+            "items": {
+              "description": "Segment ID included in the campaign",
+              "example": 23,
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "exclusionLists",
+          "lists"
+        ],
+        "type": "object"
+      },
+      "getCampaignStats": {
+        "properties": {
+          "appleMppOpens": {
+            "description": "Numbers of times your email has been opened automatically through Apple MPP.",
+            "example": 10,
+            "format": "int64",
+            "type": "integer"
+          },
+          "clickers": {
+            "description": "Number of total clicks for the campaign",
+            "example": 2665,
+            "format": "int64",
+            "type": "integer"
+          },
+          "complaints": {
+            "description": "Number of complaints (Spam reports) for the campaign",
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "deferred": {
+            "description": "Number of deferred emails for the campaign",
+            "example": 30,
+            "format": "int64",
+            "type": "integer"
+          },
+          "delivered": {
+            "description": "Number of delivered emails for the campaign",
+            "example": 19765,
+            "format": "int64",
+            "type": "integer"
+          },
+          "estimatedViews": {
+            "description": "Rate of recipients without any privacy protection option enabled in their email client, applied to all delivered emails",
+            "example": 560,
+            "format": "int64",
+            "type": "integer"
+          },
+          "hardBounces": {
+            "description": "Number of hard bounces for the campaign",
+            "example": 87,
+            "format": "int64",
+            "type": "integer"
+          },
+          "listId": {
+            "description": "List Id of email campaign (only in case of get email campaign(s)(not for global stats))",
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "opensRate": {
+            "description": "Percentage of recipients who open the email out of your total number of recipients. Depending on your Campaign settings, they may include Apple MPP opens.",
+            "example": 29.54,
+            "format": "float",
+            "type": "number"
+          },
+          "returnBounce": {
+            "description": "Total number of non-delivered campaigns for a particular campaign id.",
+            "example": 5,
+            "format": "int64",
+            "type": "integer"
+          },
+          "sent": {
+            "description": "Number of sent emails for the campaign",
+            "example": 19887,
+            "format": "int64",
+            "type": "integer"
+          },
+          "softBounces": {
+            "description": "Number of softbounce for the campaign",
+            "example": 100,
+            "format": "int64",
+            "type": "integer"
+          },
+          "trackableViews": {
+            "description": "Recipients without any privacy protection option enabled in their email email client",
+            "example": 5661,
+            "format": "int64",
+            "type": "integer"
+          },
+          "trackableViewsRate": {
+            "description": "Rate of recipients without any privacy protection option enabled in their email client",
+            "example": 23.45,
+            "format": "float",
+            "type": "number"
+          },
+          "uniqueClicks": {
+            "description": "Number of unique clicks for the campaign",
+            "example": 2300,
+            "format": "int64",
+            "type": "integer"
+          },
+          "uniqueViews": {
+            "description": "Number of unique openings for the campaign",
+            "example": 7779,
+            "format": "int64",
+            "type": "integer"
+          },
+          "unsubscriptions": {
+            "description": "Number of unsubscription for the campaign",
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "viewed": {
+            "description": "Number of openings for the campaign",
+            "example": 8999,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "clickers",
+          "complaints",
+          "delivered",
+          "hardBounces",
+          "sent",
+          "softBounces",
+          "uniqueClicks",
+          "uniqueViews",
+          "unsubscriptions",
+          "viewed",
+          "trackableViews",
+          "opensRate",
+          "appleMppOpens"
+        ],
+        "type": "object"
+      },
+      "getContactDetails": {
+        "properties": {
+          "attributes": {
+            "description": "Set of attributes of the contact",
+            "example": {
+              "email": "joe@example.com",
+              "name": "Joe"
+            },
+            "properties": {},
+            "type": "object"
+          },
+          "consentGroups": {
+            "description": "Consent groups the contact belongs to, with their subscription status. Only present when the Consent Groups feature is enabled for your account.",
+            "items": {
+              "$ref": "#/components/schemas/ConsentGroupItem"
+            },
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Creation UTC date-time of the contact (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+            "example": "2017-05-12T12:30:00Z",
+            "type": "string"
+          },
+          "email": {
+            "description": "Email address of the contact for which you requested the details",
+            "example": "john.smith@example.com",
+            "format": "email",
+            "type": "string"
+          },
+          "emailBlacklisted": {
+            "description": "Blacklist status for email campaigns (true=blacklisted, false=not blacklisted)",
+            "example": false,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the contact for which you requested the details",
+            "example": 32,
+            "format": "int64",
+            "type": "integer"
+          },
+          "listIds": {
+            "items": {
+              "description": "List(s) in which the contact is included",
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "listUnsubscribed": {
+            "items": {
+              "description": "List(s) in which the contact is included (only available if unsubscription per list is activated for the account)",
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "modifiedAt": {
+            "description": "Last modification UTC date-time of the contact (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+            "example": "2017-05-12T12:30:00Z",
+            "type": "string"
+          },
+          "smsBlacklisted": {
+            "description": "Blacklist status for SMS campaigns (true=blacklisted, false=not blacklisted)",
+            "example": true,
+            "type": "boolean"
+          },
+          "whatsappBlacklisted": {
+            "description": "Blacklist status for WhatsApp campaigns (true=blacklisted, false=not blacklisted)",
+            "example": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attributes",
+          "createdAt",
+          "emailBlacklisted",
+          "id",
+          "listIds",
+          "modifiedAt",
+          "smsBlacklisted",
+          "whatsappBlacklisted"
+        ],
+        "type": "object"
+      },
+      "getDeviceBrowserStats": {
+        "properties": {
+          "clickers": {
+            "description": "Number of total clicks for the campaign using the particular browser",
+            "example": 2665,
+            "format": "int64",
+            "type": "integer"
+          },
+          "uniqueClicks": {
+            "description": "Number of unique clicks for the campaign using the particular browser",
+            "example": 2300,
+            "format": "int64",
+            "type": "integer"
+          },
+          "uniqueViews": {
+            "description": "Number of unique openings for the campaign using the particular browser",
+            "example": 7779,
+            "format": "int64",
+            "type": "integer"
+          },
+          "viewed": {
+            "description": "Number of openings for the campaign using the particular browser",
+            "example": 8999,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "clickers",
+          "uniqueClicks",
+          "uniqueViews",
+          "viewed"
+        ],
+        "type": "object"
+      },
+      "getExtendedCampaignOverview": {
+        "allOf": [
+          {
+            "properties": {
+              "abTesting": {
+                "description": "Status of A/B Test for the campaign. abTesting = false means it is disabled, & abTesting = true means it is enabled.",
+                "example": true,
+                "type": "boolean"
+              },
+              "attachmentFile": {
+                "description": "Url of the attachment file. Only available if the campaign has an attachment.",
+                "example": "http://mydomain.com/campaign/attachment/file.pdf",
+                "type": "string"
+              },
+              "id": {
+                "description": "ID of the campaign",
+                "example": 12,
+                "format": "int64",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Name of the campaign",
+                "example": "EN - Sales Summer 2017",
+                "type": "string"
+              },
+              "previewText": {
+                "description": "Preview text or preheader of the email campaign",
+                "example": "Thanks for your order!",
+                "type": "string"
+              },
+              "scheduledAt": {
+                "description": "UTC date-time on which campaign is scheduled (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+                "example": "2017-06-01T12:30:00Z",
+                "type": "string"
+              },
+              "sendAtBestTime": {
+                "description": "It is true if you have chosen to send your campaign at best time, otherwise it is false",
+                "example": true,
+                "type": "boolean"
+              },
+              "splitRule": {
+                "description": "The size of your ab-test groups. Only available if `abTesting` flag of the campaign is `true`",
+                "example": 25,
+                "type": "integer"
+              },
+              "status": {
+                "description": "Status of the campaign",
+                "enum": [
+                  "draft",
+                  "sent",
+                  "archive",
+                  "queued",
+                  "suspended",
+                  "in_process",
+                  "in_review",
+                  "cancelling",
+                  "cancelled"
+                ],
+                "example": "sent",
+                "type": "string"
+              },
+              "subject": {
+                "description": "Subject of the campaign. Only available if `abTesting` flag of the campaign is `false`",
+                "example": "20% OFF for 2017 Summer Sales",
+                "type": "string"
+              },
+              "subjectA": {
+                "description": "Subject A of the ab-test campaign. Only available if `abTesting` flag of the campaign is `true`",
+                "example": "Discover the New Collection!",
+                "type": "string"
+              },
+              "subjectB": {
+                "description": "Subject B of the ab-test campaign. Only available if `abTesting` flag of the campaign is `true`",
+                "example": "Want to discover the New Collection?",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type of campaign",
+                "enum": [
+                  "classic",
+                  "trigger"
+                ],
+                "example": "classic",
+                "type": "string"
+              },
+              "winnerCriteria": {
+                "description": "Criteria for the winning version. Only available if `abTesting` flag of the campaign is `true`",
+                "example": "open",
+                "type": "string"
+              },
+              "winnerDelay": {
+                "description": "The duration of the test in hours at the end of which the winning version will be sent. Only available if `abTesting` flag of the campaign is `true`",
+                "example": 50,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "status",
+              "type"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "attachmentUrl": {
+                "description": "URL of the attachment file associated with the campaign. Empty string if no attachment is present.",
+                "example": "https://attachment.domain.com/file.pdf",
+                "type": "string"
+              },
+              "createdAt": {
+                "description": "Creation UTC date-time of the campaign (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+                "example": "2017-05-01T12:30:00Z",
+                "type": "string"
+              },
+              "emailExpirationDate": {
+                "description": "Expiration date configuration for the email campaign, if set. Contains the duration and unit of the email expiry.",
+                "properties": {
+                  "duration": {
+                    "description": "Duration of the email expiry",
+                    "example": 30,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "description": "Unit of the duration",
+                    "enum": [
+                      "days",
+                      "weeks",
+                      "months"
+                    ],
+                    "example": "weeks",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "footer": {
+                "description": "Footer of the campaign",
+                "example": "[DEFAULT_FOOTER]",
+                "type": "string"
+              },
+              "header": {
+                "description": "Header of the campaign",
+                "example": "[DEFAULT_HEADER]",
+                "type": "string"
+              },
+              "htmlContent": {
+                "description": "HTML content of the campaign",
+                "example": "This is my HTML Content",
+                "type": "string"
+              },
+              "inlineImageActivation": {
+                "description": "Status of inline image. inlineImageActivation = false means image can’t be embedded, & inlineImageActivation = true means image can be embedded, in the email.",
+                "example": true,
+                "type": "boolean"
+              },
+              "mirrorActive": {
+                "description": "Status of mirror links in campaign. mirrorActive = false means mirror links are deactivated, & mirrorActive = true means mirror links are activated, in the campaign",
+                "example": true,
+                "type": "boolean"
+              },
+              "modifiedAt": {
+                "description": "UTC date-time of last modification of the campaign (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+                "example": "2017-05-01T12:30:00Z",
+                "type": "string"
+              },
+              "recurring": {
+                "description": "FOR TRIGGER ONLY ! Type of trigger campaign.recurring = false means contact can receive the same Trigger campaign only once, & recurring = true means contact can receive the same Trigger campaign several times",
+                "example": true,
+                "type": "boolean"
+              },
+              "replyTo": {
+                "description": "Email defined as the \"Reply to\" of the campaign",
+                "example": "replyto@domain.com",
+                "format": "email",
+                "type": "string"
+              },
+              "returnBounce": {
+                "description": "Total number of non-delivered campaigns for a particular campaign id.",
+                "example": 5,
+                "format": "int64",
+                "type": "integer"
+              },
+              "sender": {
+                "properties": {
+                  "email": {
+                    "description": "Sender email of the campaign",
+                    "example": "marketing@mycompany.com",
+                    "format": "email",
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "Sender id of the campaign",
+                    "example": 43,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "description": "Sender name of the campaign",
+                    "example": "Marketing",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "sentDate": {
+                "description": "Sent UTC date-time of the campaign (YYYY-MM-DDTHH:mm:ss.SSSZ). Only available if 'status' of the campaign is 'sent'",
+                "example": "2018-12-01T16:30:00Z",
+                "type": "string"
+              },
+              "shareLink": {
+                "description": "Link to share the campaign on social media. For trigger campaigns, this returns a descriptive message instead of a URL. For classic campaigns that have not been sent, this also returns a descriptive message.",
+                "example": "http://dhh.brevo.com/fhsgccc.html?t=9865448900",
+                "type": "string"
+              },
+              "tag": {
+                "description": "Tag of the campaign",
+                "example": "Newsletter",
+                "type": "string"
+              },
+              "tags": {
+                "description": "List of tags of the campaign",
+                "example": [
+                  "tag1",
+                  "tag2"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "testSent": {
+                "description": "Retrieved the status of test email sending. (true=Test email has been sent  false=Test email has not been sent)",
+                "example": true,
+                "type": "boolean"
+              },
+              "toField": {
+                "description": "Customisation of the \"to\" field of the campaign",
+                "example": "{FNAME} {LNAME}",
+                "type": "string"
+              },
+              "utmCampaignValue": {
+                "description": "The utm_campaign value applied to the campaign's tracking links. Falls back to your account's global UTM settings when no custom value was set on the campaign, or the campaign name if neither is configured. Only returned when UTM tracking is enabled on the campaign.",
+                "example": "NL_05_2017",
+                "type": "string"
+              },
+              "utmContent": {
+                "description": "The utm_content value applied to the campaign's tracking links. Falls back to your account's global UTM settings when no custom value was set on the campaign. Only returned when UTM tracking is enabled on the campaign and a value is set at one of these levels.",
+                "example": "hero_button",
+                "type": "string"
+              },
+              "utmID": {
+                "description": "Legacy numeric utm_id value applied to the campaign's tracking links. Present only when UTM tracking is enabled on the campaign and the resolved utm_id is numeric (typically the campaign's ID). For customer-supplied non-numeric values (for example `promo_042`), read `utmId` (string) instead. Kept for backward compatibility.",
+                "example": 10,
+                "format": "int64",
+                "type": "integer"
+              },
+              "utmId": {
+                "description": "The utm_id value applied to the campaign's tracking links, returned verbatim as a string. Falls back to your account's global UTM settings when no custom value was set on the campaign. Only returned when UTM tracking is enabled on the campaign and a value is set at one of these levels. Preferred field for new consumers — covers both numeric IDs and customer-supplied non-numeric strings.",
+                "example": "promo_042",
+                "type": "string"
+              },
+              "utmMedium": {
+                "description": "The utm_medium value applied to the campaign's tracking links. Falls back to your account's global UTM settings when no custom value was set on the campaign, or the default `email` if neither is configured. Case is preserved verbatim. Only returned when UTM tracking is enabled on the campaign.",
+                "example": "email",
+                "type": "string"
+              },
+              "utmSource": {
+                "description": "The utm_source value applied to the campaign's tracking links. Falls back to your account's global UTM settings when no custom value was set on the campaign, or the account default (`brevo` or `sendinblue`) if neither is configured. Case is preserved verbatim. Only returned when UTM tracking is enabled on the campaign.",
+                "example": "brevo",
+                "type": "string"
+              },
+              "utmTerm": {
+                "description": "The utm_term value applied to the campaign's tracking links. Falls back to your account's global UTM settings when no custom value was set on the campaign. Only returned when UTM tracking is enabled on the campaign and a value is set at one of these levels.",
+                "example": "summer_sale",
+                "type": "string"
+              }
+            },
+            "required": [
+              "createdAt",
+              "footer",
+              "header",
+              "htmlContent",
+              "modifiedAt",
+              "replyTo",
+              "sender",
+              "testSent"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "getExtendedCampaignStats": {
+        "properties": {
+          "campaignStats": {
+            "description": "List-wise statistics of the campaign.",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/getCampaignStats"
+                }
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "globalStats": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/getCampaignStats"
+              }
+            ],
+            "description": "Overall statistics of the campaign",
+            "type": "object"
+          },
+          "linksStats": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "description": "Statistics about the number of clicks for each link in the campaign. Keys are the link URLs, values are click counts. Only populated when the `statistics` query parameter is set to `linksStats`.",
+            "example": {
+              "http://example.abc.com": 7,
+              "http://example.domain.com": 10
+            },
+            "type": "object"
+          },
+          "mirrorClick": {
+            "description": "Number of clicks on mirror link",
+            "example": 120,
+            "format": "int64",
+            "type": "integer"
+          },
+          "remaining": {
+            "description": "Number of remaining emails to send",
+            "example": 1000,
+            "format": "int64",
+            "type": "integer"
+          },
+          "statsByBrowser": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/getDeviceBrowserStats"
+            },
+            "description": "Statistics of the campaign grouped by browser. Only available when retrieving a single campaign with the `statistics` query parameter set to `statsByBrowser`.",
+            "type": "object"
+          },
+          "statsByDevice": {
+            "properties": {
+              "desktop": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/getDeviceBrowserStats"
+                },
+                "description": "Statistics of the campaign on the basis of desktop devices",
+                "type": "object"
+              },
+              "mobile": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/getDeviceBrowserStats"
+                },
+                "description": "Statistics of the campaign on the basis of mobile devices",
+                "type": "object"
+              },
+              "tablet": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/getDeviceBrowserStats"
+                },
+                "description": "Statistics of the campaign on the basis of tablet devices",
+                "type": "object"
+              },
+              "unknown": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/getDeviceBrowserStats"
+                },
+                "description": "Statistics of the campaign on the basis of unknown devices",
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "statsByDomain": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/getCampaignStats"
+            },
+            "description": "Statistics of the campaign grouped by email domain. Only populated when the `statistics` query parameter is set to `statsByDomain`.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "campaignStats",
+          "globalStats",
+          "linksStats",
+          "mirrorClick",
+          "remaining"
+        ],
+        "type": "object"
+      },
+      "getList": {
+        "properties": {
+          "id": {
+            "description": "ID of the list",
+            "example": 23,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the list",
+            "example": "Magento Customers - EN",
+            "type": "string"
+          },
+          "totalBlacklisted": {
+            "description": "Number of blacklisted contacts in the list",
+            "example": 13,
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalSubscribers": {
+            "description": "Number of contacts in the list",
+            "example": 1776,
+            "format": "int64",
+            "type": "integer"
+          },
+          "uniqueSubscribers": {
+            "description": "Number of unique contacts in the list",
+            "example": 1789,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "totalBlacklisted",
+          "totalSubscribers",
+          "uniqueSubscribers"
+        ],
+        "type": "object"
+      },
+      "postContactInfo": {
+        "properties": {
+          "contacts": {
+            "properties": {
+              "failure": {
+                "oneOf": [
+                  {
+                    "items": {
+                      "description": "Email addresses which can not be imported/removed, could be already in/out list and/or doesn't exist",
+                      "example": "jeff32@example.com, jim56@example.com",
+                      "format": "email",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "items": {
+                      "description": "IDs which can not be imported/removed, could be already in/out list and/or doesn't exist",
+                      "example": "5, 6",
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "processId": {
+                "description": "Id of the process created to remove contacts from list when user opts for \"all\" option.",
+                "example": 78,
+                "format": "int64",
+                "type": "integer"
+              },
+              "success": {
+                "oneOf": [
+                  {
+                    "example": "jeff32@example.com, jim56@example.com",
+                    "items": {
+                      "description": "Email addresses which are successfully imported/removed",
+                      "format": "email",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "example": "1, 2",
+                    "items": {
+                      "description": "IDs which are successfully imported/removed",
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "total": {
+                "description": "Displays the count of total number of contacts removed from list when user opts for \"all\" option.",
+                "example": 27,
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "contacts"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "sources": {
+    "mcp": {
+      "endpoint": "https://mcp.brevo.com/v1/brevo/mcp",
+      "schema_source": "tools/list"
+    },
+    "rest": {
+      "base_url": "https://api.brevo.com/v3",
+      "openapi_version": "3.0.1",
+      "spec_sha256": "91b95f20ac307b013769ecd99aca4f490797b525ed4e72b268431957e1d7045c",
+      "spec_url": "https://api.brevo.com/v3/swagger_definition_v3.yml"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.runtime/
+
+*.har
+
+# Local credentials and private preparation notes
+env/.env
+just-context-documents/

@@ -1,0 +1,323 @@
+{
+  "model": "gpt-5.4-mini",
+  "catalog_source": "Official Brevo OpenAPI",
+  "record_prefix": "monarch-write-6b2409e4",
+  "writable_actions": 56,
+  "scenarios": 11,
+  "verified": [
+    "createFolder",
+    "createList",
+    "patch_/companies/{id}",
+    "patch_/crm/notes/{id}",
+    "post_/companies",
+    "post_/crm/deals",
+    "post_/crm/notes",
+    "updateEmailCampaign",
+    "updateFolder",
+    "updateList"
+  ],
+  "unverified": [
+    "patch_/crm/deals/{id}"
+  ],
+  "fresh_chat_verified_total": 64,
+  "records": [
+    {
+      "scenario": "create_folder",
+      "prompt": "Create a contact folder named monarch-write-6b2409e4.",
+      "proposed": "createFolder",
+      "proposal_status": "needs_confirmation",
+      "route": "POST /contacts/folders",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "createFolder",
+          "http_status": 201
+        },
+        {
+          "action_id": "getFolder",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /contacts/folders/{folderId}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      },
+      "record_id": 9
+    },
+    {
+      "scenario": "rename_folder",
+      "prompt": "Rename the contact folder 9 to monarch-write-6b2409e4-renamed.",
+      "proposed": "updateFolder",
+      "proposal_status": "needs_confirmation",
+      "route": "PUT /contacts/folders/{folderId}",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "updateFolder",
+          "http_status": 204
+        },
+        {
+          "action_id": "getFolder",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /contacts/folders/{folderId}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      }
+    },
+    {
+      "scenario": "create_list",
+      "prompt": "Create a contact list named monarch-write-6b2409e4 in the contact folder 9.",
+      "proposed": "createList",
+      "proposal_status": "needs_confirmation",
+      "route": "POST /contacts/lists",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "createList",
+          "http_status": 201
+        },
+        {
+          "action_id": "getList",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /contacts/lists/{listId}",
+        "record_found": true,
+        "fields_matched": [
+          "folderId",
+          "name"
+        ],
+        "fields_different": []
+      },
+      "record_id": 10
+    },
+    {
+      "scenario": "rename_list",
+      "prompt": "Rename the contact list 10 to monarch-write-6b2409e4-renamed.",
+      "proposed": "updateList",
+      "proposal_status": "needs_confirmation",
+      "route": "PUT /contacts/lists/{listId}",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "updateList",
+          "http_status": 204
+        },
+        {
+          "action_id": "getList",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /contacts/lists/{listId}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      }
+    },
+    {
+      "scenario": "create_company",
+      "prompt": "Create a company named monarch-write-6b2409e4 in the CRM.",
+      "proposed": "post_/companies",
+      "proposal_status": "needs_confirmation",
+      "route": "POST /companies",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "post_/companies",
+          "http_status": 200
+        },
+        {
+          "action_id": "get_/companies/{id}",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /companies/{id}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      },
+      "record_id": "6b240a0031232db1bf8bcef1"
+    },
+    {
+      "scenario": "rename_company",
+      "prompt": "Rename the CRM company 6b240a0031232db1bf8bcef1 to monarch-write-6b2409e4-renamed.",
+      "proposed": "patch_/companies/{id}",
+      "proposal_status": "needs_confirmation",
+      "route": "PATCH /companies/{id}",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "patch_/companies/{id}",
+          "http_status": 204
+        },
+        {
+          "action_id": "get_/companies/{id}",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /companies/{id}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      }
+    },
+    {
+      "scenario": "create_deal",
+      "prompt": "Create a CRM deal named monarch-write-6b2409e4.",
+      "proposed": "post_/crm/deals",
+      "proposal_status": "needs_confirmation",
+      "route": "POST /crm/deals",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "post_/crm/deals",
+          "http_status": 200
+        },
+        {
+          "action_id": "get_/crm/deals/{id}",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /crm/deals/{id}",
+        "record_found": true,
+        "fields_matched": [],
+        "fields_different": []
+      },
+      "record_id": "6b240a083f954784ff35634b"
+    },
+    {
+      "scenario": "rename_deal",
+      "prompt": "Rename the CRM deal 6b240a083f954784ff35634b to monarch-write-6b2409e4-renamed.",
+      "proposed": "patch_/crm/deals/{id}",
+      "proposal_status": "needs_confirmation",
+      "route": "PATCH /crm/deals/{id}",
+      "status": "unverified",
+      "steps": [
+        {
+          "action_id": "patch_/crm/deals/{id}",
+          "http_status": 204
+        },
+        {
+          "action_id": "get_/crm/deals/{id}",
+          "http_status": 200
+        },
+        {
+          "action_id": "get_/crm/deals/{id}",
+          "http_status": 200
+        },
+        {
+          "action_id": "get_/crm/deals/{id}",
+          "http_status": 200
+        }
+      ],
+      "reason": "write_not_confirmed_by_read",
+      "verification": {
+        "read": "GET /crm/deals/{id}",
+        "record_found": true,
+        "fields_matched": [],
+        "fields_different": []
+      }
+    },
+    {
+      "scenario": "create_note",
+      "prompt": "Add a CRM note with the text 'monarch-write-6b2409e4' to the CRM deal 6b240a083f954784ff35634b.",
+      "proposed": "post_/crm/notes",
+      "proposal_status": "needs_confirmation",
+      "route": "POST /crm/notes",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "post_/crm/notes",
+          "http_status": 201
+        },
+        {
+          "action_id": "get_/crm/notes/{id}",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /crm/notes/{id}",
+        "record_found": true,
+        "fields_matched": [
+          "text"
+        ],
+        "fields_different": []
+      },
+      "record_id": "6b240a130ef269f595d91e34"
+    },
+    {
+      "scenario": "edit_note",
+      "prompt": "Change the text of the CRM note 6b240a130ef269f595d91e34 to 'monarch-write-6b2409e4 edited'.",
+      "proposed": "patch_/crm/notes/{id}",
+      "proposal_status": "needs_confirmation",
+      "route": "PATCH /crm/notes/{id}",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "patch_/crm/notes/{id}",
+          "http_status": 200
+        },
+        {
+          "action_id": "get_/crm/notes/{id}",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /crm/notes/{id}",
+        "record_found": true,
+        "fields_matched": [
+          "text"
+        ],
+        "fields_different": []
+      },
+      "record_id": "6b240a130ef269f595d91e34"
+    },
+    {
+      "scenario": "rename_campaign",
+      "prompt": "Rename the email campaign 5 to monarch-write-6b2409e4.",
+      "proposed": "updateEmailCampaign",
+      "proposal_status": "needs_confirmation",
+      "route": "PUT /emailCampaigns/{campaignId}",
+      "status": "verified",
+      "steps": [
+        {
+          "action_id": "updateEmailCampaign",
+          "http_status": 204
+        },
+        {
+          "action_id": "get_email_campaign",
+          "http_status": 200
+        }
+      ],
+      "verification": {
+        "read": "GET /emailCampaigns/{campaignId}",
+        "record_found": true,
+        "fields_matched": [
+          "name"
+        ],
+        "fields_different": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "app_fresh_chat",
+  "model": "gpt-5.4-mini",
+  "prompt": "Create a contact for Eduardo (eduardo-268e235148@example.com) and add him to the Newsletter list.",
+  "tool": "create_contact_and_add_to_list",
+  "steps": [
+    {
+      "action_id": "get_contact_attributes",
+      "http_status": 200
+    },
+    {
+      "action_id": "find_contact_lists",
+      "http_status": 200
+    },
+    {
+      "action_id": "create_contact",
+      "http_status": 201
+    },
+    {
+      "action_id": "add_contact_to_list",
+      "http_status": 201
+    },
+    {
+      "action_id": "get_contact",
+      "http_status": 200
+    }
+  ],
+  "verification": {
+    "contact_confirmed": true,
+    "first_name_confirmed": true,
+    "membership_confirmed": true
+  },
+  "status": "verified",
+  "openai_usage": {
+    "model": "gpt-5.4-mini",
+    "api_calls": 3,
+    "reported_responses": 3,
+    "input_tokens": 575,
+    "output_tokens": 78,
+    "estimated_cost_usd": "0.00078225",
+    "budget_usd": "5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source": "app_fresh_chat",
+  "model": "gpt-5.4-mini",
+  "prompt": "Create a sign-up form named monarch-chat-mxqqzub4.",
+  "tool": "create_signup_form",
+  "transport": "signed_in_browser_session_http",
+  "ui_automation": false,
+  "steps": [
+    {"action_id": "list_signup_forms_session", "http_status": 200},
+    {"action_id": "create_signup_form", "http_status": 201},
+    {"action_id": "list_signup_forms_session", "http_status": 200}
+  ],
+  "status": "verified",
+  "form": {"id": "6b231b6f8280d6e68a044f86", "name": "monarch-chat-mxqqzub4"},
+  "verification": {
+    "read": "GET /forms-api/forms (separate listing)",
+    "form_confirmed": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "action": "create_signup_form",
+  "source": "signed_in_brevo_ui_playwright",
+  "capture": {
+    "method": "POST",
+    "origin": "https://forms-api.brevo.com",
+    "path": "/forms-api/forms",
+    "http_status": 201,
+    "request": {
+      "name": "monarch-form-discovery",
+      "type": "subscription",
+      "enableGDPR": false
+    },
+    "response": {
+      "id": "6b230cd270a1597618bab75b",
+      "name": "monarch-form-discovery"
+    }
+  },
+  "independent_control_read": {
+    "method": "GET",
+    "path": "/forms-api/forms",
+    "http_status": 200,
+    "matched_creation_id_and_name": true
+  }
+}

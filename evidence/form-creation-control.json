@@ -1,0 +1,82 @@
+{
+  "action": "create_signup_form",
+  "capture": {
+    "source": "signed_in_brevo_ui",
+    "method": "POST",
+    "origin": "https://forms-api.brevo.com",
+    "path": "/forms-api/forms",
+    "request": {
+      "name": "monarch-form-capture",
+      "type": "subscription",
+      "enableGDPR": false
+    },
+    "response_status": 201,
+    "response_fields": {
+      "id": "string",
+      "name": "string",
+      "type": "string"
+    }
+  },
+  "independent_control_read": {
+    "source": "forms_listing_after_reload",
+    "method": "GET",
+    "path": "/forms-api/forms",
+    "query": {
+      "type": "subscription",
+      "limit": 10,
+      "offset": 0
+    },
+    "response_fields": {
+      "forms[].id": "string",
+      "forms[].name": "string",
+      "forms[].type": "string",
+      "totalRecords": "integer"
+    },
+    "matched_creation_id_and_name": true
+  },
+  "programmatic_replay": {
+    "status": "unverified",
+    "phase": "positive_control",
+    "backend_read_http_status": 403,
+    "write_attempted": false,
+    "rejection_source": "undetermined"
+  },
+  "official_mcp_check": {
+    "stage": "tools/list",
+    "http_status": 200,
+    "matching_tool": "forms_get_forms",
+    "creation_tool_listed": false,
+    "form_listing_tool_called": true,
+    "call_http_status": 200,
+    "matched_control_form_id_and_name": true,
+    "observed_form_fields": {
+      "id": "string",
+      "name": "string"
+    },
+    "input_schema": {
+      "properties": {
+        "limit": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer",
+          "description": "Optional. Number of results, 1 to 100 (default 50)."
+        },
+        "offset": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "Optional. Number of results to skip, for paging with `limit`."
+        },
+        "type": {
+          "enum": [
+            "subscription",
+            "unsubscription",
+            "update"
+          ],
+          "type": "string",
+          "description": "Optional. Only forms of this type (update is an update-profile form)."
+        }
+      },
+      "type": "object"
+    }
+  }
+}

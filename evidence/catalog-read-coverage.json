@@ -1,0 +1,940 @@
+{
+  "model": "gpt-5.4-mini",
+  "catalog_source": "Official Brevo OpenAPI",
+  "readable_actions": 123,
+  "pass_1_candidates": 58,
+  "pass_2_candidates": 49,
+  "replayed": 72,
+  "verified": [
+    "getAccount",
+    "getAggregatedSmtpReport",
+    "getAutomationCatalog",
+    "getAutomationStepSchema",
+    "getBlockedDomains",
+    "getBrand",
+    "getContactStats",
+    "getContactsFromList",
+    "getDomains",
+    "getEmailCampaigns",
+    "getEmailEventReport",
+    "getEvents",
+    "getFolder",
+    "getFolderLists",
+    "getFolders",
+    "getInboundEmailEvents",
+    "getInvitedUsersList",
+    "getIps",
+    "getIpsFromSender",
+    "getLPList",
+    "getList",
+    "getProcess",
+    "getProcesses",
+    "getSMSTemplates",
+    "getSegments",
+    "getSharedTemplateUrl",
+    "getSmsCampaigns",
+    "getSmtpReport",
+    "getSmtpTemplate",
+    "getSmtpTemplates",
+    "getSocialIcons",
+    "getTransacBlockedContacts",
+    "getWhatsappEventReport",
+    "get_/companies",
+    "get_/crm/attributes/companies",
+    "get_/crm/attributes/deals",
+    "get_/crm/deals",
+    "get_/crm/files",
+    "get_/crm/notes",
+    "get_/crm/pipeline/details",
+    "get_/crm/pipeline/details/all",
+    "get_/crm/tasks",
+    "get_/crm/tasktypes",
+    "listWorkflows"
+  ],
+  "chose_another_action": [],
+  "plan_or_permission_required": [
+    "getAccountActivity",
+    "getAllExternalFeeds",
+    "getCategories",
+    "getConsentGroups",
+    "getCorporateInvitedUsersList",
+    "getCorporateUserPermission",
+    "getCouponCollections",
+    "getCustomRoles",
+    "getOrders",
+    "getProducts",
+    "getSubAccountGroups",
+    "getWhatsAppCampaigns",
+    "getWhatsAppConfig",
+    "getWhatsAppTemplates",
+    "get_/corporate/ip",
+    "get_/corporate/masterAccount",
+    "get_/ecommerce/config/displayCurrency"
+  ],
+  "skipped_by_reason": {
+    "no_parent_listing": [
+      "getAssociatedRecords",
+      "getInboundEmailAttachment",
+      "getPaymentRequest",
+      "getScheduledEmailById",
+      "get_/conversations/messages/{id}",
+      "get_/conversations/pushedMessages/{id}",
+      "get_/corporate/subAccount/{id}",
+      "listSubAccountApiKeys"
+    ],
+    "parent_empty": [
+      "getBalanceDefinitionList",
+      "getDomainConfiguration",
+      "getInboundEmailEventsByUuid",
+      "getListOfTierGroups",
+      "getLoyaltyProgramInfo",
+      "getLoyaltyProgramTier",
+      "getParameterSubscriptionInfo",
+      "getSmsCampaign",
+      "getWorkflow",
+      "getWorkflowMetrics",
+      "get_/companies/{id}",
+      "get_/crm/deals/{id}",
+      "get_/crm/files/{id}",
+      "get_/crm/files/{id}/data",
+      "get_/crm/notes/{id}",
+      "get_/crm/tasks/{id}",
+      "get_/loyalty/offer/programs/{pid}/offers"
+    ],
+    "parent_rejected": [
+      "getCategoryInfo",
+      "getConsentGroup",
+      "getCouponCollection",
+      "getCustomRole",
+      "getExternalFeedByUUID",
+      "getProductInfo",
+      "getTransacEmailContent",
+      "getWebhook",
+      "getWhatsAppCampaign",
+      "get_/corporate/group/{id}"
+    ]
+  },
+  "fresh_chat_verified_total": 54,
+  "records": [
+    {
+      "target": "getAccount",
+      "tool": "run_read_action",
+      "chosen": "getAccount",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getBrand",
+      "tool": "run_read_action",
+      "chosen": "getBrand",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSocialIcons",
+      "tool": "run_read_action",
+      "chosen": "getSocialIcons",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSubAccountGroups",
+      "tool": "run_read_action",
+      "chosen": "getSubAccountGroups",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getCorporateInvitedUsersList",
+      "tool": "run_read_action",
+      "chosen": "getCorporateInvitedUsersList",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "get_/corporate/ip",
+      "tool": "run_read_action",
+      "chosen": "get_/corporate/ip",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "get_/corporate/masterAccount",
+      "tool": "run_read_action",
+      "chosen": "get_/corporate/masterAccount",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getAccountActivity",
+      "tool": "run_read_action",
+      "chosen": "getAccountActivity",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 400,
+      "pass": 1
+    },
+    {
+      "target": "getInvitedUsersList",
+      "tool": "run_read_action",
+      "chosen": "getInvitedUsersList",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getCustomRoles",
+      "tool": "run_read_action",
+      "chosen": "getCustomRoles",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getProcesses",
+      "tool": "run_read_action",
+      "chosen": "getProcesses",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getDomains",
+      "tool": "run_read_action",
+      "chosen": "getDomains",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getIps",
+      "tool": "run_read_action",
+      "chosen": "getIps",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getWebhooks",
+      "tool": "run_read_action",
+      "chosen": "getWebhooks",
+      "status": "failed",
+      "reason": "not_found",
+      "http_status": 400,
+      "pass": 1
+    },
+    {
+      "target": "getAllExternalFeeds",
+      "tool": "run_read_action",
+      "chosen": "getAllExternalFeeds",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getContacts",
+      "tool": null,
+      "chosen": null,
+      "status": "no_tool_call",
+      "pass": 1
+    },
+    {
+      "target": "getFolders",
+      "tool": "run_read_action",
+      "chosen": "getFolders",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSegments",
+      "tool": "run_read_action",
+      "chosen": "getSegments",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getConsentGroups",
+      "tool": "run_read_action",
+      "chosen": "getConsentGroups",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getCategories",
+      "tool": "run_read_action",
+      "chosen": "getCategories",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getCouponCollections",
+      "tool": "run_read_action",
+      "chosen": "getCouponCollections",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "get_/ecommerce/attribution/metrics",
+      "tool": null,
+      "chosen": null,
+      "status": "no_tool_call",
+      "pass": 1
+    },
+    {
+      "target": "get_/ecommerce/config/displayCurrency",
+      "tool": "run_read_action",
+      "chosen": "get_/ecommerce/config/displayCurrency",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getOrders",
+      "tool": "run_read_action",
+      "chosen": "getOrders",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getProducts",
+      "tool": "run_read_action",
+      "chosen": "getProducts",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getWishlists",
+      "tool": null,
+      "chosen": null,
+      "status": "no_tool_call",
+      "pass": 1
+    },
+    {
+      "target": "getEvents",
+      "tool": "run_read_action",
+      "chosen": "getEvents",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getInboundEmailEvents",
+      "tool": "run_read_action",
+      "chosen": "getInboundEmailEvents",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getLPList",
+      "tool": "run_read_action",
+      "chosen": "getLPList",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getAutomationCatalog",
+      "tool": "run_read_action",
+      "chosen": "getAutomationCatalog",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "listWorkflows",
+      "tool": "run_read_action",
+      "chosen": "listWorkflows",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getEmailCampaigns",
+      "tool": "run_read_action",
+      "chosen": "getEmailCampaigns",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSmsCampaigns",
+      "tool": "run_read_action",
+      "chosen": "getSmsCampaigns",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getWhatsAppCampaigns",
+      "tool": "run_read_action",
+      "chosen": "getWhatsAppCampaigns",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getWhatsAppConfig",
+      "tool": "run_read_action",
+      "chosen": "getWhatsAppConfig",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "getWhatsAppTemplates",
+      "tool": "run_read_action",
+      "chosen": "getWhatsAppTemplates",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 1
+    },
+    {
+      "target": "get_/companies",
+      "tool": "run_read_action",
+      "chosen": "get_/companies",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/attributes/companies",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/attributes/companies",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/attributes/deals",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/attributes/deals",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/deals",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/deals",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/files",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/files",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/notes",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/notes",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/pipeline/details",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/pipeline/details",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/pipeline/details/all",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/pipeline/details/all",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/tasks",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/tasks",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/crm/tasktypes",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/tasktypes",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getWhatsappEventReport",
+      "tool": "run_read_action",
+      "chosen": "getWhatsappEventReport",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getTransacBlockedContacts",
+      "tool": "run_read_action",
+      "chosen": "getTransacBlockedContacts",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getBlockedDomains",
+      "tool": "run_read_action",
+      "chosen": "getBlockedDomains",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getTransacEmailsList",
+      "tool": null,
+      "chosen": null,
+      "status": "no_tool_call",
+      "pass": 1
+    },
+    {
+      "target": "getAggregatedSmtpReport",
+      "tool": "run_read_action",
+      "chosen": "getAggregatedSmtpReport",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getEmailEventReport",
+      "tool": "run_read_action",
+      "chosen": "getEmailEventReport",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSmtpReport",
+      "tool": "run_read_action",
+      "chosen": "getSmtpReport",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getSmtpTemplates",
+      "tool": "run_read_action",
+      "chosen": "getSmtpTemplates",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "getTransacAggregatedSmsReport",
+      "tool": "run_read_action",
+      "chosen": "getTransacAggregatedSmsReport",
+      "status": "unverified",
+      "reason": "brevo_server_error",
+      "http_status": 500,
+      "pass": 1
+    },
+    {
+      "target": "getSmsEvents",
+      "tool": "run_read_action",
+      "chosen": "getSmsEvents",
+      "status": "unverified",
+      "reason": "brevo_server_error",
+      "http_status": 500,
+      "pass": 1
+    },
+    {
+      "target": "getTransacSmsReport",
+      "tool": "run_read_action",
+      "chosen": "getTransacSmsReport",
+      "status": "unverified",
+      "reason": "brevo_server_error",
+      "http_status": 500,
+      "pass": 1
+    },
+    {
+      "target": "getSMSTemplates",
+      "tool": "run_read_action",
+      "chosen": "getSMSTemplates",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 1
+    },
+    {
+      "target": "get_/corporate/group/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "get_/corporate/subAccount/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "listSubAccountApiKeys",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getCorporateUserPermission",
+      "tool": "run_read_action",
+      "chosen": "getCorporateUserPermission",
+      "status": "failed",
+      "reason": "plan_or_permission_required",
+      "http_status": 403,
+      "pass": 2,
+      "value_from": "getInvitedUsersList"
+    },
+    {
+      "target": "getCustomRole",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getUserPermission",
+      "tool": "run_read_action",
+      "chosen": "getUserPermission",
+      "status": "failed",
+      "reason": "brevo_rejected_request",
+      "http_status": 400,
+      "pass": 2,
+      "value_from": "getInvitedUsersList"
+    },
+    {
+      "target": "getProcess",
+      "tool": "run_read_action",
+      "chosen": "getProcess",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getProcesses"
+    },
+    {
+      "target": "getDomainConfiguration",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getIpsFromSender",
+      "tool": "run_read_action",
+      "chosen": "getIpsFromSender",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "list_senders"
+    },
+    {
+      "target": "getWebhook",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getExternalFeedByUUID",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getAssociatedRecords",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getFolder",
+      "tool": "run_read_action",
+      "chosen": "getFolder",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getFolders"
+    },
+    {
+      "target": "getFolderLists",
+      "tool": "run_read_action",
+      "chosen": "getFolderLists",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getFolders"
+    },
+    {
+      "target": "getList",
+      "tool": "run_read_action",
+      "chosen": "getList",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "find_contact_lists"
+    },
+    {
+      "target": "getContactsFromList",
+      "tool": "run_read_action",
+      "chosen": "getContactsFromList",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "find_contact_lists"
+    },
+    {
+      "target": "getConsentGroup",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getContactStats",
+      "tool": "run_read_action",
+      "chosen": "getContactStats",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getContacts"
+    },
+    {
+      "target": "get_/conversations/messages/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "get_/conversations/pushedMessages/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getCategoryInfo",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getCouponCollection",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getPaymentRequest",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getProductInfo",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getInboundEmailEventsByUuid",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getInboundEmailAttachment",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getBalanceDefinitionList",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getLoyaltyProgramInfo",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getParameterSubscriptionInfo",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/loyalty/offer/programs/{pid}/offers",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getListOfTierGroups",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getLoyaltyProgramTier",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getAutomationStepSchema",
+      "tool": "run_read_action",
+      "chosen": "getAutomationStepSchema",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getAutomationCatalog"
+    },
+    {
+      "target": "getWorkflow",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getWorkflowMetrics",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getAbTestCampaignResult",
+      "tool": "run_read_action",
+      "chosen": "getAbTestCampaignResult",
+      "status": "failed",
+      "reason": "brevo_rejected_request",
+      "http_status": 400,
+      "pass": 2,
+      "value_from": "getEmailCampaigns"
+    },
+    {
+      "target": "getSharedTemplateUrl",
+      "tool": "run_read_action",
+      "chosen": "getSharedTemplateUrl",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getEmailCampaigns"
+    },
+    {
+      "target": "getSmsCampaign",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getWhatsAppCampaign",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "get_/companies/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/crm/deals/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/crm/files/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/crm/files/{id}/data",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/crm/notes/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "get_/crm/pipeline/details/{pipelineID}",
+      "tool": "run_read_action",
+      "chosen": "get_/crm/pipeline/details/{pipelineID}",
+      "status": "failed",
+      "reason": "not_found",
+      "http_status": 400,
+      "pass": 2,
+      "value_from": "get_/crm/pipeline/details"
+    },
+    {
+      "target": "get_/crm/tasks/{id}",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_empty"
+    },
+    {
+      "target": "getScheduledEmailById",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "no_parent_listing"
+    },
+    {
+      "target": "getTransacEmailContent",
+      "pass": 2,
+      "status": "skipped",
+      "reason": "parent_rejected"
+    },
+    {
+      "target": "getSmtpTemplate",
+      "tool": "run_read_action",
+      "chosen": "getSmtpTemplate",
+      "status": "verified",
+      "http_status": 200,
+      "pass": 2,
+      "value_from": "getSmtpTemplates"
+    }
+  ]
+}

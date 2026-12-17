@@ -1,0 +1,14 @@
+{
+  "source": "app_fresh_chat",
+  "model": "gpt-5.4-mini",
+  "prompt": "List my sign-up forms.",
+  "tool": "list_forms",
+  "steps": [
+    {"action_id": "list_forms", "provider_tool": "forms_get_forms"}
+  ],
+  "arguments": {"type": "subscription", "limit": 50, "offset": 0},
+  "status": "verified",
+  "verification": {"read_completed": true},
+  "form_count": 4,
+  "returned_fields": ["id", "name"]
+}

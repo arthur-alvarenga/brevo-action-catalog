@@ -1,0 +1,38 @@
+# Brevo action discovery and replay
+
+**Status** · Approved
+
+[Implementation plan](implementation-plan.md) · [Decisions and trade-offs](decisions.md) · [Future work](future-work.md)
+
+## Problem
+
+A product’s documented API exposes only part of what users can do. A fresh agent needs a catalog of business actions that tells it which route to use, what to send, what comes back, and how to verify success. The MVP demonstrates this workflow on Brevo using a reviewer’s own account.
+
+## Requirements and acceptance criteria
+
+The MVP passes when a reviewer can complete this workflow from a clean local launch using the README:
+
+1. **Connect.** Enter a product URL. The app recognizes Brevo from the hostname, selects the Brevo adapter, and lists the available authentication methods: API key, MCP server key, and signed-in browser session. The reviewer can connect REST with a Brevo API key and the official Brevo MCP server with an MCP key. The app validates each connection independently. For guided discovery, the reviewer signs in on the official Brevo page in a visible browser and completes any device verification there. The app confirms browser access with an authenticated discovery read. Report private execution readiness once the backend can authenticate. See [Account connection and model setup](account-connection.md).
+2. **Discover.** Start discovery, follow progress, and browse a catalog generated from the official API specification and a guided capture from their signed-in Brevo session. Each action shows its source and is labeled `public`, `private`, or `both`. Every private catalog entry has a sanitized capture. The catalog indicates which actions a fresh agent has replayed successfully. See [Discovery and catalog browsing](catalog-discovery.md) for the discovery stages, action details, and evidence shown in the app.
+3. **Replay a private action.** After discovery, open a new chat with no conversation history. Ask for the captured action with a new test value. The agent uses the saved catalog to execute it programmatically without clicking through or automating the Brevo UI. The app shows the sanitized capture, the replay result, and a separate read that confirms the expected state.
+4. **Run the public workflow.** In a fresh chat, ask to create Eduardo (`eduardo@example.com`) and add him to `Newsletter`. With a test list in place, the agent selects the public workflow tool. The backend resolves the list, creates the contact, and verifies the membership with a separate read. The interface shows the outcome and the evidence behind it. See the [public agent spec](public-agent.md) for the tool contract and chat acceptance criteria.
+5. **Check failure handling.** An unknown action or invalid arguments produce no Brevo write. An ambiguous target prompts for clarification before any write. If a write may have landed and the follow-up read cannot confirm it, the app shows an unverified result with the available evidence.
+6. **Run the public MCP read.** With a validated MCP connection, open a fresh chat and ask to list sign-up forms. The agent calls the catalog's `list_forms` action through Brevo's official `forms_get_forms` tool. Show the returned form names and IDs and record evidence of the read. This check works independently of the REST connection.
+
+**Submission.** Provide a repository the reviewers can access, setup and test instructions, an exportable catalog, sanitized replay evidence, and known gaps. The author writes the submission email’s process and AI-use explanation independently, as requested.
+
+## Design
+
+- **Three views.** Connect, Discover and Catalog, and Chat. Discovery shows source import, capture processing, and validation progress, including failed steps.
+- **Catalog.** Store one entry per business capability with its observed routes. Each route records provenance, required authentication and permissions where known, preconditions, input parameters and body, and response and error contracts. Preserve the source’s field types, required fields, and constraints. Include the result fields needed by later actions and the read used to verify the outcome.
+- **Tool calls.** Expose registered chat workflows backed by actions in the saved catalog. The model selects tools and supplies structured arguments. The backend enforces the catalog allowlist, validates the arguments, builds requests from cataloged routes, and binds credentials to the connected account. Credentials stay out of the model context, repository, catalog, logs, examples, and exported evidence.
+- **Execution results.** The backend emits a typed result for each action with the action ID, status, relevant record IDs when available, and observed verification evidence or a structured error. Use `verified`, `unverified`, or `failed` for execution outcomes. Validate response fields before using them in later calls. The chat renders action outcomes from these results and shows partial completion when a multi-step workflow stops. Only a successful verification check can produce `verified`.
+- **Implementation proposal.** Use Python, typed validation, a JSON catalog, and a small local web app. Keep Brevo-specific URL recognition, authentication, and capture mapping in an adapter. The catalog and executor should carry no Brevo-specific assumptions. Record the adapter work another product would require.
+
+## Documented assumptions and open decisions
+
+- **Guided discovery.** The user performs the private action once in the signed-in UI. The app processes the observed capture into a reusable action. This is the MVP interpretation of discovery. Replay uses fresh input and runs programmatically through the agent.
+- **Classification.** `public` means the capability has a documented API route. `private` means it was observed in the signed-in product and no equivalent documented API route was found. `both` means the public API route and a separate signed-in route were identified for the same capability. Listing forms is `both`: the public route is Brevo MCP `forms_get_forms`, and the signed-in route is `GET /forms-api/forms`, observed during capture and used to verify private form creation.
+- **Current implementation milestone.** Every requirement above has evidence from the app. The [fresh-chat run](../evidence/public-chat-evidence.json) verified the public contact-and-list workflow against Brevo using the saved catalog and a real model. The [MCP control](../evidence/form-creation-control.json) verified the provider separately, and a [fresh-chat MCP run](../evidence/mcp-chat-evidence.json) listed forms with the real model. A [fresh-chat private replay](../evidence/private-chat-evidence.json) created a sign-up form through the signed-in browser session. See the [feasibility spec](private-action-feasibility.md).
+- **Connection.** Use a Brevo API key for REST, a Brevo MCP key for the public MCP read, and manual sign-in at `https://login.brevo.com/` for guided discovery in a visible Playwright browser. The reviewer observed a device verification prompt in a visible attempt and again in a fresh browser context. Keep the same browser context open from sign-in through discovery and require an authenticated read to confirm browser access. The app keeps that browser context open and sends private requests through its HTTP client. Automated rediscovery is outside the MVP.
+- **Coverage.** Prioritize the contact-and-list workflow and one verified private action. Add coverage only after the full reviewer workflow passes. Record discovered actions and verified replays separately. Discovery imports 326 documented operations; the chat executes three registered workflows.
